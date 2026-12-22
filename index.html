@@ -1,151 +1,1860 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Social Station: Belajar IPS SMP</title>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef3f4;--card:#fff;--ink:#102a33;--line:#c5d3d7;--sign:#ffd23f;--c:#0b7a53}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Overpass,system-ui,sans-serif}
-header{background:var(--ink);color:#fff;padding:18px 16px 0;border-bottom:8px solid var(--sign)}
-.w{max-width:760px;margin:auto}
-h1{margin:0;font-size:clamp(2rem,8vw,3.2rem);font-weight:900;line-height:1.1}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
-button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px}
-button:focus-visible,summary:focus-visible{outline:3px solid #e8590c}
-button:disabled{opacity:.4;cursor:default}
-nav button{border:0;background:none;color:#fff;border-radius:8px 8px 0 0}
-nav button[aria-pressed=true]{background:var(--sign);color:var(--ink);font-weight:700}
-.p[aria-pressed=true],.go{background:var(--ink);color:#fff;border-color:var(--ink)}
-main{padding:20px 16px 48px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.route{border-left:8px solid var(--c);margin-left:10px}
-.stop{position:relative;margin:0 0 14px 22px}
-.stop:before{content:"";position:absolute;left:-36px;top:14px;width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
-details,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700}
-.opt{display:block;width:100%;text-align:left;margin:8px 0}
-.opt[aria-pressed=true]{border-color:var(--ink);background:var(--sign)}
-.ok{border-left:8px solid #0b7a53}.no{border-left:8px solid #c92a2a}
-.big{font-size:4rem;font-weight:900;margin:0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Station — Pembelajaran IPS SMP (Kurikulum Merdeka)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            tealbrand: {
+              50: '#f0fdfa',
+              500: '#14b8a6',
+              600: '#0d9488',
+            },
+            warm: {
+              50: '#fff7ed',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =============================================
+       CUSTOM 3D INTERACTIVE ICONS & ANIMATIONS
+       ============================================= */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f9ff 0%, #f8fafc 45%, #fff7ed 100%);
+      min-height: 100vh;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(7px) rotate(-2deg); }
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) skewX(-20deg); }
+      100% { transform: translateX(200%) skewX(-20deg); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .animate-float-delay {
+      animation: floatReverse 4.5s ease-in-out infinite;
+    }
+
+    /* 3D Glossy Icon Container */
+    .icon-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1.25rem;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .icon-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.08) 100%);
+      pointer-events: none;
+    }
+
+    .icon-3d::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transform: translateX(-150%) skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .icon-3d:hover {
+      transform: perspective(600px) rotateX(10deg) rotateY(-12deg) translateY(-4px) scale(1.06);
+      box-shadow: 0 20px 30px -10px rgba(2, 132, 199, 0.35);
+    }
+
+    .icon-3d:hover::after {
+      animation: shine 0.85s ease forwards;
+    }
+
+    /* 3D Interactive Tilt Card */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+    }
+
+    /* Custom Glass Card */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    /* Active Navigation Pill */
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+    }
+
+    /* Smooth Tab Fade */
+    .fade-in {
+      animation: fadeInUp 0.35s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
 </head>
-<body>
-<header><div class="w"><h1>Social Station</h1><div>Stasiun belajar IPS untuk kelas 7, 8, dan 9</div><nav id="nav"></nav></div></header>
-<main class="w" id="app"></main>
-<script>
-// ===== DATA: materi (t), contoh (c), soal (q: [soal, jawaban benar, pengecoh x3, pembahasan]) =====
-const D={
-7:{t:[
-["Kehidupan Sosial dan Kondisi Lingkungan",["Letak astronomis Indonesia: 6° LU–11° LS dan 95°–141° BT. Garis bujur menyebabkan tiga zona waktu: WIB, WITA, WIT.","Letak geografis: di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik, sehingga strategis untuk perdagangan.","Sosialisasi adalah proses belajar nilai dan norma. Sosialisasi primer terjadi di keluarga, sekunder di sekolah dan masyarakat.","Perubahan iklim dipicu gas rumah kaca. Indonesia juga rawan gempa, tsunami, dan letusan gunung karena berada di pertemuan lempeng."]],
-["Keberagaman Lingkungan Sekitar",["Interaksi sosial memerlukan kontak sosial dan komunikasi.","Interaksi asosiatif mempersatukan (kerja sama, akomodasi, asimilasi). Disosiatif merenggangkan (persaingan, kontravensi, konflik).","Keragaman suku, agama, budaya, dan mata pencaharian dipengaruhi alam serta sejarah.","Sikap yang dibutuhkan: toleransi, saling menghargai, dan gotong royong."]],
-["Potensi Ekonomi Lingkungan",["Kelangkaan: kebutuhan tidak terbatas, sedangkan alat pemuasnya terbatas.","Kebutuhan primer (pangan, sandang, papan), sekunder, dan tersier.","Kegiatan ekonomi: produksi (membuat), distribusi (menyalurkan), konsumsi (memakai).","Hukum permintaan: jika harga naik, jumlah yang diminta cenderung turun, dengan faktor lain tetap."]],
-["Pemberdayaan Masyarakat",["Pemberdayaan adalah upaya membuat masyarakat mampu dan mandiri.","Keragaman sosial budaya dapat menjadi modal pembangunan.","Komunitas membantu warga berbagi keterampilan dan memecahkan masalah bersama.","Contoh: koperasi, bank sampah, desa wisata, dan pelatihan UMKM."]]],
-c:[
-["Di Jakarta pukul 10.00 WIB. Pukul berapa di Makassar?",["Kenali zona: Jakarta WIB, Makassar WITA.","WITA lebih cepat 1 jam daripada WIB.","10.00 + 1 jam = 11.00 WITA."]],
-["Uang Ani cukup untuk membeli buku atau tiket bioskop. Ia memilih buku. Apa biaya peluangnya?",["Ada dua pilihan, tetapi hanya satu yang bisa diambil.","Biaya peluang adalah manfaat pilihan terbaik yang dikorbankan.","Jawaban: manfaat menonton bioskop."]]],
-q:[
-["Letak astronomis Indonesia adalah…","6° LU–11° LS dan 95°–141° BT","6° LS–11° LU dan 95°–141° BT","6° LU–11° LS dan 95°–141° BB","11° LU–6° LS dan 90°–140° BT","Indonesia dilalui khatulistiwa: lebih banyak di selatan (11° LS) dan seluruhnya di Bujur Timur."],
-["Secara geografis, Indonesia diapit oleh…","Benua Asia dan Australia","Benua Asia dan Afrika","Benua Australia dan Amerika","Benua Eropa dan Asia","Letak geografis dilihat dari posisi nyata di bumi: antara Asia–Australia dan Samudra Hindia–Pasifik."],
-["Pukul 07.00 WIB sama dengan pukul … di Jayapura.","09.00 WIT","08.00 WIT","05.00 WIT","10.00 WIT","WIT lebih cepat 2 jam dari WIB, jadi 07.00 + 2 = 09.00."],
-["Agen sosialisasi primer bagi anak adalah…","Keluarga","Sekolah","Media massa","Teman kerja","Keluarga adalah lingkungan pertama tempat anak belajar nilai dan norma."],
-["Contoh interaksi sosial asosiatif adalah…","Warga kerja bakti membersihkan selokan","Dua pelajar berkelahi","Dua toko perang harga","Warga memboikot acara","Asosiatif mempersatukan. Kerja bakti adalah bentuk kerja sama."],
-["Kelangkaan terjadi karena…","Kebutuhan tak terbatas, sumber daya terbatas","Semua barang tersedia gratis","Kebutuhan manusia selalu tetap","Jumlah uang tidak pernah berubah","Inti masalah ekonomi adalah ketimpangan antara kebutuhan dan alat pemuasnya."],
-["Kegiatan berikut yang termasuk distribusi adalah…","Agen mengirim beras ke warung","Petani menanam padi","Keluarga memasak nasi","Penjahit membuat seragam","Distribusi menyalurkan barang dari produsen kepada konsumen."],
-["Jika harga cabai naik dan faktor lain tetap, jumlah cabai yang diminta cenderung…","Turun","Naik","Tetap","Menjadi tak terbatas","Menurut hukum permintaan, harga dan jumlah diminta bergerak berlawanan."],
-["Gas yang banyak berperan dalam pemanasan global adalah…","Karbon dioksida","Oksigen","Nitrogen","Argon","Karbon dioksida adalah gas rumah kaca yang menahan panas di atmosfer."],
-["Contoh pemberdayaan masyarakat adalah…","Pelatihan mengolah sampah menjadi produk jual","Membagi uang tanpa pendampingan","Melarang warga berusaha","Membuang sampah ke sungai","Pemberdayaan menambah kemampuan sehingga warga bisa mandiri."]]},
-8:{t:[
-["Kondisi Geografis dan Pelestarian SDA",["Angin muson barat (sekitar Oktober–April) membawa musim hujan; muson timur (April–Oktober) membawa musim kemarau.","Fauna Indonesia terbagi tiga: Asiatis, peralihan, dan Australis, dipisahkan garis Wallace dan Weber.","SDA dapat diperbarui (hutan, air) dan tidak dapat diperbarui (minyak bumi, batu bara).","Kepadatan penduduk = jumlah penduduk ÷ luas wilayah. Mobilitas desa ke kota disebut urbanisasi."]],
-["Kemajemukan Masyarakat Indonesia",["Masyarakat majemuk terdiri atas beragam suku, agama, ras, dan golongan.","Diferensiasi sosial membedakan secara horizontal (tidak bertingkat). Stratifikasi bersifat vertikal (bertingkat).","Konflik dapat dicegah dengan toleransi, musyawarah, dan keadilan.","Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu."]],
-["Nasionalisme dan Jati Diri Bangsa",["Bangsa Eropa datang mencari rempah-rempah. VOC berdiri 1602 dan dibubarkan 1799.","Tanam paksa (mulai 1830) digagas Van den Bosch dan sangat menyengsarakan rakyat.","Pergerakan nasional ditandai Budi Utomo (1908) dan Sumpah Pemuda (1928).","Jepang menduduki Indonesia 1942–1945. Proklamasi kemerdekaan 17 Agustus 1945."]],
-["Pembangunan Perekonomian Indonesia",["Pendapatan per kapita = pendapatan nasional ÷ jumlah penduduk.","Pelaku ekonomi: rumah tangga, perusahaan, pemerintah, dan masyarakat luar negeri.","Ekspor menjual barang ke luar negeri; impor membelinya dari luar negeri.","Ekonomi kreatif mengandalkan ide, misalnya kuliner, kriya, dan aplikasi."]]],
-c:[
-["Sebuah desa berpenduduk 3.600 jiwa dengan luas 12 km². Berapa kepadatannya?",["Diketahui: 3.600 jiwa dan 12 km².","Rumus: jumlah penduduk ÷ luas wilayah.","3.600 ÷ 12 = 300 jiwa/km²."]],
-["Pendapatan nasional suatu negara Rp900 triliun, penduduknya 30 juta jiwa. Berapa pendapatan per kapita?",["Rumus: pendapatan nasional ÷ jumlah penduduk.","900.000.000.000.000 ÷ 30.000.000.","Hasil: Rp30.000.000 per orang."]]],
-q:[
-["Musim hujan di Indonesia umumnya dipengaruhi…","Angin muson barat","Angin muson timur","Angin darat","Angin fohn","Muson barat melewati samudra dan membawa banyak uap air."],
-["Sumber daya alam yang tidak dapat diperbarui adalah…","Batu bara","Air","Hutan","Ikan","Batu bara terbentuk selama jutaan tahun sehingga bisa habis."],
-["Desa berpenduduk 5.000 jiwa, luasnya 25 km². Kepadatannya … jiwa/km².","200","20","125","500","5.000 ÷ 25 = 200 jiwa/km²."],
-["Perpindahan penduduk dari desa ke kota disebut…","Urbanisasi","Transmigrasi","Emigrasi","Remigrasi","Urbanisasi: desa ke kota. Transmigrasi: antarpulau/daerah atas program pemindahan."],
-["Perbedaan masyarakat secara horizontal disebut…","Diferensiasi sosial","Stratifikasi sosial","Mobilitas vertikal","Kelas sosial","Horizontal berarti setara, contohnya perbedaan suku dan agama."],
-["VOC dibubarkan pada tahun…","1799","1602","1830","1908","VOC berdiri 1602 dan dibubarkan 1799, antara lain karena korupsi dan utang."],
-["Tokoh yang menerapkan tanam paksa adalah…","Van den Bosch","Daendels","Raffles","J.P. Coen","Van den Bosch memulai tanam paksa pada 1830."],
-["Sumpah Pemuda diikrarkan pada…","28 Oktober 1928","20 Mei 1908","17 Agustus 1945","10 November 1945","Sumpah Pemuda lahir dari Kongres Pemuda II."],
-["Pendapatan per kapita diperoleh dari pendapatan nasional dibagi…","Jumlah penduduk","Luas wilayah","Jumlah perusahaan","Nilai ekspor","Per kapita artinya per orang."],
-["Kegiatan menjual barang ke luar negeri disebut…","Ekspor","Impor","Konsumsi","Subsidi","Ekspor mengirim barang keluar dan menghasilkan devisa."]]},
-9:{t:[
-["Manusia dan Perubahan",["Perubahan sosial adalah perubahan pada struktur, nilai, atau pola perilaku masyarakat.","Faktor internal: penemuan baru, perubahan jumlah penduduk, konflik. Eksternal: pengaruh budaya lain dan alam.","Modernisasi: peralihan dari cara tradisional ke cara modern.","Globalisasi: makin terhubungnya negara-negara di dunia melalui informasi, barang, dan manusia."]],
-["Perkembangan Ekonomi Digital",["Fungsi asli uang: alat tukar dan satuan hitung.","Bank Indonesia adalah bank sentral. OJK mengatur dan mengawasi jasa keuangan.","Ekonomi digital memakai internet untuk transaksi, misalnya lokapasar dan QRIS.","Keamanan: jangan bagikan PIN atau OTP, dan periksa tautan sebelum membuka."]],
-["Tantangan Pembangunan Indonesia",["Orde Lama menghadapi inflasi tinggi; Orde Baru menjalankan Repelita.","Reformasi 1998 memperluas demokrasi dan otonomi daerah.","Tantangan: kemiskinan, pengangguran, ketimpangan, dan kerusakan lingkungan.","Pembangunan berkelanjutan memenuhi kebutuhan kini tanpa merugikan generasi mendatang (17 tujuan SDGs)."]],
-["Kerja Sama Dunia",["Negara bekerja sama karena saling membutuhkan.","Bentuk: bilateral (2 negara), regional (sekawasan), multilateral (banyak negara).","ASEAN berdiri 8 Agustus 1967 di Bangkok.","Indonesia menjalankan politik luar negeri bebas aktif dan menjadi anggota PBB."]]],
-c:[
-["Seseorang mengaku petugas bank dan meminta kode OTP. Apa yang harus dilakukan?",["Ingat: OTP adalah kunci rahasia transaksi.","Petugas resmi tidak meminta OTP.","Tolak, jangan klik tautan, lalu laporkan ke layanan resmi bank."]],
-["Mengapa penggunaan traktor menggantikan bajak kerbau disebut modernisasi?",["Cara lama: tenaga hewan.","Cara baru: mesin yang lebih efisien.","Ada peralihan ke teknologi modern, sehingga disebut modernisasi."]]],
-q:[
-["Proses makin terhubungnya masyarakat antarnegara disebut…","Globalisasi","Urbanisasi","Akulturasi","Stratifikasi","Kata kuncinya adalah antarnegara dan saling terhubung."],
-["Faktor internal pendorong perubahan sosial adalah…","Penemuan baru dalam masyarakat","Pengaruh budaya asing","Penjajahan negara lain","Bencana dari luar wilayah","Internal berasal dari dalam masyarakat itu sendiri."],
-["Uang dipakai untuk menyatakan harga sebuah tas. Fungsi uang di sini…","Satuan hitung","Penimbun kekayaan","Pemindah kekayaan","Alat pembayar utang","Harga menunjukkan ukuran nilai, yaitu satuan hitung."],
-["Bank sentral Indonesia adalah…","Bank Indonesia","OJK","Bank Mandiri","Lembaga Penjamin Simpanan","Bank Indonesia bertugas menjaga stabilitas rupiah."],
-["Tindakan aman saat bertransaksi digital adalah…","Merahasiakan PIN dan OTP","Membagikan OTP ke penjual","Memakai sandi 123456","Membuka semua tautan hadiah","PIN dan OTP memberi akses ke akun, jadi harus rahasia."],
-["Program pembangunan lima tahunan masa Orde Baru disebut…","Repelita","Ekonomi Terpimpin","Gerakan Benteng","Deklarasi Ekonomi","Repelita adalah Rencana Pembangunan Lima Tahun."],
-["Jumlah tujuan dalam SDGs adalah…","17","8","10","25","SDGs memiliki 17 tujuan dengan target tahun 2030."],
-["Pembangunan berkelanjutan berarti…","Memenuhi kebutuhan kini tanpa merugikan generasi depan","Menghabiskan SDA secepatnya","Hanya mengejar keuntungan","Menghentikan semua industri","Ada keseimbangan ekonomi, sosial, dan lingkungan."],
-["ASEAN didirikan di kota…","Bangkok","Jakarta","Manila","Singapura","Deklarasi Bangkok ditandatangani 8 Agustus 1967."],
-["Kerja sama antara dua negara disebut…","Bilateral","Regional","Multilateral","Unilateral","Bi berarti dua."]]}};
+<body class="text-slate-800 font-sans antialiased">
 
-// ===== APLIKASI =====
-const KEY='socialStation',KOSONG={read:{},hist:[],wrong:{},sesi:null},WARNA={7:'#0b7a53',8:'#d9480f',9:'#5f3dc4'};
-let S=structuredClone(KOSONG),view='Materi',kelas=7,pool='all',jml=10,yakin='',bisaSimpan=true;
-try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){bisaSimpan=false}};
-const soal=id=>{const[k,i]=id.split('-');return D[k].q[i]};
-const semua=k=>(k==='all'?[7,8,9]:[k]).flatMap(g=>D[g].q.map((_,i)=>g+'-'+i));
-const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const btn=(label,aksi,aktif,cls='p',mati)=>`<button class="${cls}" aria-pressed="${!!aktif}" onclick="${aksi}" ${mati?'disabled':''}>${label}</button>`;
-const pilihKelas=()=>`<div class="row">${[7,8,9].map(k=>btn('Kelas '+k,`kelas=${k};draw()`,kelas===k)).join('')}</div>`;
+  <!-- =========================================================
+       TOP HEADER / BRANDING NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-200/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Brand Logo with 3D Interactive Icon -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="icon-3d w-11 h-11 md:w-12 md:h-12 bg-gradient-to-br from-sky-500 via-teal-500 to-cyan-600 shadow-lg shadow-sky-200">
+            <svg class="w-6 h-6 md:w-7 md:h-7 text-white relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" fill="rgba(255,255,255,0.18)"/>
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg md:text-xl tracking-tight bg-gradient-to-r from-sky-700 via-teal-600 to-orange-500 bg-clip-text text-transparent">
+              Social Station
+            </div>
+            <div class="text-[11px] font-medium text-slate-500 leading-none">IPS SMP • Kurikulum Merdeka</div>
+          </div>
+        </button>
 
-function mulai(ids,n){
-  S.sesi={items:acak(ids).slice(0,n).map(id=>({id,opts:acak(soal(id).slice(1,5)),ans:null})),i:0,done:false};
-  view='Latihan';yakin='';save();draw();scrollTo(0,0);
-}
-const ulang=()=>mulai(Object.keys(S.wrong),30);
-function jawab(n){const q=S.sesi.items[S.sesi.i];q.ans=q.opts[n];yakin='';save();draw()}
-function pindah(i){S.sesi.i=i;yakin='';save();draw()}
-const nilai=()=>{const it=S.sesi.items,b=it.filter(x=>x.ans===soal(x.id)[1]).length;return{b,n:it.length,s:Math.round(b/it.length*100)}};
-function selesai(){
-  if(S.sesi.items.some(x=>x.ans===null)&&yakin!=='kirim'){yakin='kirim';return draw()}
-  S.sesi.items.forEach(x=>{if(x.ans===soal(x.id)[1])delete S.wrong[x.id];else S.wrong[x.id]=1});
-  const r=nilai();S.sesi.done=true;S.hist.unshift({d:new Date().toLocaleDateString('id-ID'),...r});S.hist=S.hist.slice(0,10);
-  save();draw();scrollTo(0,0);
-}
-function hapus(){if(yakin!=='hapus'){yakin='hapus';return draw()}S=structuredClone(KOSONG);yakin='';save();draw()}
-function tandai(k){S.read[k]=S.read[k]?0:1;save();draw();document.getElementById(k).open=true}
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1.5 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn active px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sky-700 transition">Beranda</button>
+          <button data-nav="materi" onclick="navigateTo('materi')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sky-700 transition">Materi Belajar</button>
+          <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sky-700 transition">Evaluasi & Kuis</button>
+          <button data-nav="progres" onclick="navigateTo('progres')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sky-700 transition">Progres Saya</button>
+          <button data-nav="kerangka" onclick="navigateTo('kerangka')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-sky-700 transition">Kerangka Belajar</button>
+        </nav>
 
-const V={
-Materi:()=>pilihKelas()+`<div class="route" style="--c:${WARNA[kelas]}">`+D[kelas].t.map(([j,p],i)=>{const k=kelas+'t'+i;return`<div class="stop"><details id="${k}"><summary>Tema ${i+1}: ${j} ${S.read[k]?'✅':''}</summary><ul>${p.map(x=>`<li>${x}</li>`).join('')}</ul>${btn(S.read[k]?'Batalkan tanda selesai':'Tandai selesai dipelajari',`tandai('${k}')`)}</details></div>`}).join('')+'</div>',
+        <!-- Student Profile Pill -->
+        <div class="flex items-center gap-2">
+          <button onclick="openProfileModal()" class="flex items-center gap-2 bg-white hover:bg-sky-50 border border-slate-200 px-3 py-1.5 rounded-full shadow-sm transition text-sm">
+            <span class="w-7 h-7 rounded-full bg-gradient-to-br from-orange-400 to-amber-500 text-white font-bold flex items-center justify-center text-xs" id="headerAvatar">S</span>
+            <span class="hidden sm:inline font-semibold text-slate-700 max-w-[110px] truncate" id="headerStudentName">Sahabat IPS</span>
+          </button>
+        </div>
+      </div>
 
-Contoh:()=>pilihKelas()+D[kelas].c.map(([s,l])=>`<div class="box"><b>${s}</b>${l.map((x,i)=>`<details><summary>Langkah ${i+1}</summary>${x}</details>`).join('')}</div>`).join(''),
+      <!-- Mobile Navigation Scroll -->
+      <div class="flex md:hidden items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-btn active shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100">Beranda</button>
+        <button data-nav="materi" onclick="navigateTo('materi')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100">Materi</button>
+        <button data-nav="kuis" onclick="navigateTo('kuis')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100">Kuis (36 Soal)</button>
+        <button data-nav="progres" onclick="navigateTo('progres')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100">Progres</button>
+        <button data-nav="kerangka" onclick="navigateTo('kerangka')" class="nav-btn shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100">Kerangka</button>
+      </div>
+    </div>
+  </header>
 
-Latihan:()=>{
-  const x=S.sesi;
-  if(!x){const n=semua(pool).length,salah=Object.keys(S.wrong).length;if(jml>n)jml=10;
-    return`<h2>Atur latihan</h2><div class="row">${[['all','Campuran'],[7,'Kelas 7'],[8,'Kelas 8'],[9,'Kelas 9']].map(([v,l])=>btn(l,`pool=${v==='all'?"'all'":v};draw()`,pool===v)).join('')}</div><div class="row">${[10,20,30].map(v=>btn(v+' soal',`jml=${v};draw()`,jml===v,'p',v>n)).join('')}</div><p>Tersedia ${n} soal. Pilih Campuran untuk 20 atau 30 soal.</p><div class="row">${btn('Mulai latihan','mulai(semua(pool),jml)',0,'go')}${btn(`Ulang soal yang salah (${salah})`,'ulang()',0,'p',!salah)}</div>`}
-  if(x.done){const r=nilai();
-    return`<p class="big">${r.s}</p><p>${r.b} benar dari ${r.n} soal. ${r.s>=75?'Hebat, pertahankan!':'Baca pembahasan, lalu ulangi soal yang salah.'}</p><div class="row">${btn('Latihan baru','S.sesi=null;save();draw()',0,'go')}${btn('Ulang soal yang salah','ulang()',0,'p',!Object.keys(S.wrong).length)}</div>`+x.items.map((q,i)=>{const s=soal(q.id),ok=q.ans===s[1];return`<div class="box ${ok?'ok':'no'}"><b>${i+1}. ${s[0]}</b><br>Jawabanmu: ${q.ans??'(kosong)'} ${ok?'✅':'❌'}<br>Kunci: <b>${s[1]}</b><br>Pembahasan: ${s[5]}</div>`}).join('')}
-  const q=x.items[x.i],n=x.items.length,isi=x.items.filter(a=>a.ans!==null).length;
-  return`<p>Soal ${x.i+1} dari ${n}, terjawab ${isi}</p><progress value="${isi}" max="${n}" style="width:100%"></progress><div class="box"><b>${soal(q.id)[0]}</b>${q.opts.map((o,i)=>btn('ABCD'[i]+'. '+o,`jawab(${i})`,q.ans===o,'opt')).join('')}</div><div class="row">${btn('Sebelumnya',`pindah(${x.i-1})`,0,'p',!x.i)}${btn('Berikutnya',`pindah(${x.i+1})`,0,'p',x.i===n-1)}${btn(yakin==='kirim'?`Masih ${n-isi} kosong. Tekan lagi untuk kirim`:'Selesai dan nilai','selesai()',0,'go')}${btn('Batalkan sesi','S.sesi=null;save();draw()')}</div>`},
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
 
-Progres:()=>{const h=S.hist,dibaca=Object.values(S.read).filter(Boolean).length;
-  return`<div class="box">Tema selesai dipelajari: <b>${dibaca} dari 12</b><br><progress value="${dibaca}" max="12" style="width:100%"></progress><br>Nilai terbaik: <b>${h.length?Math.max(...h.map(a=>a.s)):'-'}</b><br>Soal yang perlu diulang: <b>${Object.keys(S.wrong).length}</b></div><div class="box"><b>10 latihan terakhir</b>${h.length?h.map(a=>`<div>${a.d}: nilai ${a.s} (${a.b}/${a.n})</div>`).join(''):'<div>Belum ada. Mulai dari menu Latihan.</div>'}</div>${btn(yakin==='hapus'?'Tekan lagi untuk menghapus semua':'Hapus progres','hapus()')}`}
-};
-function draw(){
-  document.getElementById('nav').innerHTML=Object.keys(V).map(n=>btn(n,`view='${n}';yakin='';draw()`,view===n,'')).join('');
-  document.getElementById('app').innerHTML=(bisaSimpan?'':'<p>Progres tidak bisa disimpan di browser ini.</p>')+V[view]();
-}
-draw();
-</script>
+    <!-- ===================== SECTION: HOME ===================== -->
+    <section id="section-home" class="page-section fade-in space-y-10">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sky-700 via-teal-600 to-cyan-700 text-white p-6 sm:p-10 lg:p-12 shadow-xl shadow-sky-200/70">
+        <!-- Decorative Blobs -->
+        <div class="absolute -top-20 -right-20 w-72 h-72 bg-orange-400/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-72 h-72 bg-sky-300/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+              <span>✨</span> Pembelajaran Mendalam Kemendikdasmen • IPS SMP
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+              Jelajahi Dunia Sosial dengan <span class="text-amber-300">Berkesadaran, Bermakna & Menggembirakan!</span>
+            </h1>
+            <p class="text-sky-50 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
+              Halo, <strong id="heroStudentName" class="text-amber-200">Sahabat IPS</strong>! Social Station hadir menemani belajar mandiri IPS Kelas 7, 8, dan 9 dengan materi terstruktur, contoh soal bertahap, aktivitas holistik, dan bank soal acak otomatis.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="navigateTo('materi')" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-400 to-amber-500 hover:from-orange-500 hover:to-amber-600 text-white font-bold shadow-lg shadow-orange-900/20 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+                🚀 Mulai Belajar Materi
+              </button>
+              <button onclick="navigateTo('kuis')" class="px-6 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold backdrop-blur-sm transition text-sm sm:text-base">
+                🎯 Latihan Kuis Acak
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Hero Illustration -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <!-- Main Center 3D Icon -->
+              <div class="icon-3d animate-float w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-500 shadow-2xl border-2 border-white/40 flex flex-col items-center justify-center text-white">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-md" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="24" fill="rgba(255,255,255,0.22)" stroke="white" stroke-width="2.5"/>
+                  <ellipse cx="32" cy="32" rx="11" ry="24" stroke="white" stroke-width="2.5"/>
+                  <path d="M8 32h48M12 20h40M12 44h40" stroke="white" stroke-width="2"/>
+                </svg>
+                <span class="font-display font-bold text-xs tracking-wider uppercase mt-1">IPS SMP</span>
+              </div>
+
+              <!-- Orbiting 3D Badge Top Left -->
+              <div class="icon-3d animate-float-delay absolute top-2 left-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 shadow-xl border border-white/50 text-2xl">
+                🧠
+              </div>
+              <!-- Orbiting 3D Badge Bottom Right -->
+              <div class="icon-3d animate-float absolute bottom-3 right-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-xl border border-white/50 text-2xl">
+                ❤️
+              </div>
+              <!-- Orbiting 3D Badge Top Right -->
+              <div class="icon-3d animate-float-delay absolute top-8 right-2 w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 to-indigo-600 shadow-xl border border-white/50 text-xl">
+                🎨
+              </div>
+              <!-- Orbiting 3D Badge Bottom Left -->
+              <div class="icon-3d animate-float absolute bottom-6 left-3 w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-300 to-amber-500 shadow-xl border border-white/50 text-xl">
+                🏃
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Prinsip Belajar Mendalam -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl text-slate-900">3 Prinsip Pembelajaran Mendalam</h2>
+            <p class="text-sm text-slate-600">Diterapkan secara utuh di setiap bab, contoh soal, dan evaluasi Social Station.</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="tilt-card bg-white rounded-3xl p-6 border border-sky-100 shadow-sm hover:shadow-xl transition">
+            <div class="icon-3d w-14 h-14 bg-gradient-to-br from-sky-400 to-blue-600 text-2xl mb-4 shadow-md">🎯</div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">1. Berkesadaran</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Kamu diajak fokus dan memahami <strong>tujuan belajar</strong> sebelum membuka materi, sehingga setiap langkah belajar punya arah yang jelas.</p>
+          </div>
+          <div class="tilt-card bg-white rounded-3xl p-6 border border-teal-100 shadow-sm hover:shadow-xl transition">
+            <div class="icon-3d w-14 h-14 bg-gradient-to-br from-teal-400 to-emerald-600 text-2xl mb-4 shadow-md">🌱</div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">2. Bermakna</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Materi dikaitkan langsung dengan <strong>kehidupan nyata</strong> di keluarga, sekolah, dan masyarakat sekitar—bukan sekadar hafalan teori.</p>
+          </div>
+          <div class="tilt-card bg-white rounded-3xl p-6 border border-orange-100 shadow-sm hover:shadow-xl transition">
+            <div class="icon-3d w-14 h-14 bg-gradient-to-br from-orange-400 to-amber-500 text-2xl mb-4 shadow-md">🎉</div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">3. Menggembirakan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Suasana belajar positif dengan ikon 3D interaktif, badge progres, peregangan singkat, dan umpan balik yang memotivasi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Level Interactive Cards -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-slate-900">Pilih Jenjang Kelas SMP</h2>
+          <p class="text-sm text-slate-600">Sesuai buku teks utama IPS terbitan Kemendikdasmen (Kurikulum Merdeka).</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Kelas 7 -->
+          <div onclick="openGradeFromHome(7)" class="tilt-card cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-sky-400 shadow-sm hover:shadow-xl transition relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-sky-100 rounded-bl-full opacity-60 group-hover:scale-125 transition"></div>
+            <div class="relative z-10 flex items-center justify-between mb-4">
+              <div class="icon-3d w-16 h-16 bg-gradient-to-br from-sky-400 to-indigo-600 text-white font-display font-extrabold text-2xl shadow-lg">7</div>
+              <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold" id="homeProgressBadge7">0/4 Bab</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-1">IPS Kelas 7</h3>
+            <p class="text-sm text-slate-600 mb-4">Keluarga awal kehidupan, keberagaman lingkungan, potensi ekonomi, dan pemberdayaan masyarakat.</p>
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div id="homeProgressBar7" class="bg-gradient-to-r from-sky-500 to-indigo-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Kelas 8 -->
+          <div onclick="openGradeFromHome(8)" class="tilt-card cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-teal-400 shadow-sm hover:shadow-xl transition relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-teal-100 rounded-bl-full opacity-60 group-hover:scale-125 transition"></div>
+            <div class="relative z-10 flex items-center justify-between mb-4">
+              <div class="icon-3d w-16 h-16 bg-gradient-to-br from-teal-400 to-emerald-600 text-white font-display font-extrabold text-2xl shadow-lg">8</div>
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold" id="homeProgressBadge8">0/4 Bab</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-1">IPS Kelas 8</h3>
+            <p class="text-sm text-slate-600 mb-4">Kondisi geografis & SDA, kemajemukan masyarakat, nasionalisme, dan pembangunan ekonomi.</p>
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div id="homeProgressBar8" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Kelas 9 -->
+          <div onclick="openGradeFromHome(9)" class="tilt-card cursor-pointer group bg-white rounded-3xl p-6 border border-slate-200 hover:border-orange-400 shadow-sm hover:shadow-xl transition relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-orange-100 rounded-bl-full opacity-60 group-hover:scale-125 transition"></div>
+            <div class="relative z-10 flex items-center justify-between mb-4">
+              <div class="icon-3d w-16 h-16 bg-gradient-to-br from-orange-400 to-rose-500 text-white font-display font-extrabold text-2xl shadow-lg">9</div>
+              <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold" id="homeProgressBadge9">0/4 Bab</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-1">IPS Kelas 9</h3>
+            <p class="text-sm text-slate-600 mb-4">Manusia & perubahan, ekonomi digital, tantangan pembangunan Indonesia, dan kerja sama dunia.</p>
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div id="homeProgressBar9" class="bg-gradient-to-r from-orange-500 to-rose-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl">📚</div>
+          <div>
+            <div class="font-display font-extrabold text-xl text-slate-900">12 Bab</div>
+            <div class="text-xs text-slate-500">Lengkap Kelas 7–9</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl">❓</div>
+          <div>
+            <div class="font-display font-extrabold text-xl text-slate-900">36 Soal</div>
+            <div class="text-xs text-slate-500">Bank Soal Kontekstual</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl">🔄</div>
+          <div>
+            <div class="font-display font-extrabold text-xl text-slate-900">Acak 100%</div>
+            <div class="text-xs text-slate-500">Soal & Pilihan A-D</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl">💾</div>
+          <div>
+            <div class="font-display font-extrabold text-xl text-slate-900">Otomatis</div>
+            <div class="text-xs text-slate-500">Progres Tersimpan Lokal</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: MATERI ===================== -->
+    <section id="section-materi" class="page-section hidden fade-in space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Materi Belajar Mandiri</h2>
+          <p class="text-sm text-slate-600">Pilih jenjang kelas untuk membaca ringkasan, contoh soal bertahap, sumber belajar, dan aktivitas holistik.</p>
+        </div>
+        <div class="flex gap-2 bg-slate-100 p-1.5 rounded-2xl self-start">
+          <button onclick="selectMateriGrade(7)" id="tabGrade7" class="grade-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-white text-sky-700 shadow-sm">Kelas 7</button>
+          <button onclick="selectMateriGrade(8)" id="tabGrade8" class="grade-tab px-4 py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-teal-700">Kelas 8</button>
+          <button onclick="selectMateriGrade(9)" id="tabGrade9" class="grade-tab px-4 py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-orange-700">Kelas 9</button>
+        </div>
+      </div>
+
+      <!-- Layout: Topic Sidebar + Topic Detail -->
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 space-y-3" id="materiTopicList">
+          <!-- Populated by JS -->
+        </div>
+        <div class="lg:col-span-8" id="materiDetailContainer">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: KUIS ===================== -->
+    <section id="section-kuis" class="page-section hidden fade-in space-y-6">
+      <!-- Quiz Setup View -->
+      <div id="quizSetupView" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-4xl mx-auto space-y-6">
+        <div class="flex items-center gap-4">
+          <div class="icon-3d w-16 h-16 bg-gradient-to-br from-orange-400 to-rose-500 text-3xl shadow-lg">🎯</div>
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Evaluasi & Kuis Interaktif</h2>
+            <p class="text-sm text-slate-600">Urutan soal dan pilihan jawaban (A–D) diacak otomatis di setiap sesi menggunakan algoritma Fisher-Yates.</p>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <label class="block text-sm font-bold text-slate-700">1. Pilih Jenjang Materi</label>
+            <select id="quizGradeFilter" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none bg-slate-50">
+              <option value="all">Semua Kelas (7, 8 & 9 — Campuran)</option>
+              <option value="7">Khusus Kelas 7 (12 Soal Tersedia)</option>
+              <option value="8">Khusus Kelas 8 (12 Soal Tersedia)</option>
+              <option value="9">Khusus Kelas 9 (12 Soal Tersedia)</option>
+            </select>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-sm font-bold text-slate-700">2. Pilih Jumlah Soal</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectQuizCount(10)" data-count="10" class="quiz-count-btn px-4 py-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-700 font-bold text-sm transition">10 Soal</button>
+              <button type="button" onclick="selectQuizCount(20)" data-count="20" class="quiz-count-btn px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-sm hover:border-sky-300 transition">20 Soal</button>
+              <button type="button" onclick="selectQuizCount(30)" data-count="30" class="quiz-count-btn px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-sm hover:border-sky-300 transition">30 Soal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-4 text-sm text-sky-900 flex items-start gap-3">
+          <span class="text-xl">💡</span>
+          <div>
+            <strong>Tips Berkesadaran:</strong> Tarik napas dalam sebelum mulai. Setiap soal melatih level pengalaman belajar <em>Memahami</em>, <em>Mengaplikasi</em>, atau <em>Merefleksi</em>—bukan sekadar hafalan!
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="startQuiz(false)" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold shadow-lg shadow-sky-200 transition text-sm sm:text-base">
+            Mulai Evaluasi Sekarang →
+          </button>
+          <button id="btnRetryWrongSetup" onclick="startQuiz(true)" class="hidden px-6 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold transition text-sm sm:text-base">
+            🔁 Ulangi Soal yang Salah (<span id="wrongCountSetup">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quizActiveView" class="hidden max-w-4xl mx-auto space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+          <!-- Top Progress -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="quizMetaBadge" class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">Kelas 7</span>
+              <span id="quizLevelBadge" class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold">Mengaplikasi</span>
+            </div>
+            <div class="text-sm font-bold text-slate-600">
+              Soal <span id="quizCurrentNum" class="text-sky-700">1</span> dari <span id="quizTotalNum">10</span>
+            </div>
+          </div>
+
+          <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+            <div id="quizProgressBar" class="bg-gradient-to-r from-sky-500 to-teal-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+
+          <!-- Topic Name -->
+          <div id="quizTopicLabel" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Topik</div>
+
+          <!-- Question Text -->
+          <h3 id="quizQuestionText" class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-relaxed">
+            Pertanyaan...
+          </h3>
+
+          <!-- Options Container -->
+          <div id="quizOptionsContainer" class="space-y-3 pt-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button onclick="prevQuestion()" id="btnPrevQ" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              ← Sebelumnya
+            </button>
+            <div class="flex gap-2">
+              <button onclick="nextQuestion()" id="btnNextQ" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition">
+                Selanjutnya →
+              </button>
+              <button onclick="finishQuiz()" id="btnFinishQ" class="hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-sm shadow-md transition">
+                Selesai & Koreksi ✓
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Result & Review View -->
+      <div id="quizResultView" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-4">
+          <div id="resultEmoji" class="text-5xl">🎉</div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900" id="resultTitle">Hebat Sekali!</h2>
+          <p class="text-sm text-slate-600 max-w-xl mx-auto" id="resultSubtitle">Ringkasan evaluasi belajar IPS kamu telah disimpan otomatis di perangkat ini.</p>
+
+          <div class="flex flex-wrap justify-center gap-4 pt-2">
+            <div class="bg-sky-50 border border-sky-100 rounded-2xl px-6 py-4 min-w-[120px]">
+              <div class="text-3xl font-display font-extrabold text-sky-700" id="resultScore">0</div>
+              <div class="text-xs font-semibold text-sky-600 uppercase">Nilai Akhir</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl px-6 py-4 min-w-[120px]">
+              <div class="text-3xl font-display font-extrabold text-emerald-700" id="resultCorrect">0</div>
+              <div class="text-xs font-semibold text-emerald-600 uppercase">Benar</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-100 rounded-2xl px-6 py-4 min-w-[120px]">
+              <div class="text-3xl font-display font-extrabold text-rose-700" id="resultWrong">0</div>
+              <div class="text-xs font-semibold text-rose-600 uppercase">Perlu Diulang</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-4">
+            <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+              ← Kembali ke Menu Kuis
+            </button>
+            <button id="btnRetryWrongResult" onclick="startQuiz(true)" class="hidden px-5 py-2.5 rounded-2xl bg-gradient-to-r from-orange-400 to-amber-500 hover:from-orange-500 hover:to-amber-600 text-white font-bold text-sm shadow-md transition">
+              🔁 Ulangi Soal yang Salah
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="font-display font-bold text-xl text-slate-900">Pembahasan Bertahap Setiap Soal</h3>
+          <div id="quizReviewList" class="space-y-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: PROGRES SAYA ===================== -->
+    <section id="section-progres" class="page-section hidden fade-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Dashboard Progres Belajar</h2>
+          <p class="text-sm text-slate-600">Semua data tersimpan aman di perangkatmu menggunakan <code>localStorage</code> tanpa perlu akun cloud.</p>
+        </div>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-bold transition self-start">
+          🗑️ Reset Progres Lokal
+        </button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Bab Selesai Dibaca</div>
+          <div class="font-display font-extrabold text-3xl text-sky-700 mt-1"><span id="statCompletedChapters">0</span>/12</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Sesi Kuis Selesai</div>
+          <div class="font-display font-extrabold text-3xl text-teal-700 mt-1" id="statQuizSessions">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Rata-Rata Nilai Kuis</div>
+          <div class="font-display font-extrabold text-3xl text-orange-600 mt-1" id="statAvgScore">-</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Soal Perlu Diulang</div>
+          <div class="font-display font-extrabold text-3xl text-rose-600 mt-1" id="statWrongPool">0</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar Per Kelas -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <h3 class="font-display font-bold text-lg text-slate-900">Ketuntasan Materi per Jenjang Kelas</h3>
+        <div id="gradeProgressBars" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Quiz History -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-display font-bold text-lg text-slate-900">Riwayat Evaluasi Kuis</h3>
+        <div id="quizHistoryContainer" class="overflow-x-auto">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION: KERANGKA BELAJAR ===================== -->
+    <section id="section-kerangka" class="page-section hidden fade-in space-y-8">
+      <div class="bg-gradient-to-br from-slate-900 via-sky-900 to-teal-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-3">Panduan Pedagogis Kemendikdasmen</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-2">Kerangka Pembelajaran Mendalam di Social Station</h2>
+        <p class="text-sky-100 text-sm sm:text-base max-w-3xl">Aplikasi ini dirancang tidak hanya untuk mengejar nilai, tetapi menumbuhkan pemahaman utuh melalui 4 Proses Holistik, 8 Dimensi Profil Lulusan, dan 4 Kerangka Praktik yang Terhubung.</p>
+      </div>
+
+      <!-- 4 Proses Holistik -->
+      <div class="space-y-4">
+        <h3 class="font-display font-extrabold text-xl text-slate-900">4 Proses Holistik Siswa</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-3xl border border-sky-100 shadow-sm">
+            <div class="icon-3d w-12 h-12 bg-gradient-to-br from-sky-400 to-blue-600 text-xl mb-3">🧠</div>
+            <h4 class="font-display font-bold text-slate-900">Olah Pikir</h4>
+            <p class="text-sm text-slate-600 mt-1">Melatih penalaran kritis, analisis hubungan sebab-akibat, dan pemecahan masalah sosial secara logis.</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-rose-100 shadow-sm">
+            <div class="icon-3d w-12 h-12 bg-gradient-to-br from-rose-400 to-pink-600 text-xl mb-3">❤️</div>
+            <h4 class="font-display font-bold text-slate-900">Olah Hati</h4>
+            <p class="text-sm text-slate-600 mt-1">Menumbuhkan empati, rasa syukur, nilai moral, toleransi keberagaman, dan kepedulian sesama.</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-purple-100 shadow-sm">
+            <div class="icon-3d w-12 h-12 bg-gradient-to-br from-purple-400 to-indigo-600 text-xl mb-3">🎨</div>
+            <h4 class="font-display font-bold text-slate-900">Olah Rasa</h4>
+            <p class="text-sm text-slate-600 mt-1">Mengasah kepekaan estetika, kreativitas berekspresi, serta apresiasi terhadap budaya dan lingkungan.</p>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-amber-100 shadow-sm">
+            <div class="icon-3d w-12 h-12 bg-gradient-to-br from-amber-400 to-orange-500 text-xl mb-3">🏃</div>
+            <h4 class="font-display font-bold text-slate-900">Olah Raga</h4>
+            <p class="text-sm text-slate-600 mt-1">Menjaga kebugaran melalui jeda peregangan ringan (brain break) dan aksi nyata langsung di lingkungan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Dimensi Profil Lulusan -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h3 class="font-display font-extrabold text-xl text-slate-900">8 Dimensi Profil Lulusan</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm font-semibold">
+          <div class="p-3 rounded-2xl bg-sky-50 text-sky-800 border border-sky-100">1. Keimanan & Ketakwaan</div>
+          <div class="p-3 rounded-2xl bg-teal-50 text-teal-800 border border-teal-100">2. Kewargaan</div>
+          <div class="p-3 rounded-2xl bg-indigo-50 text-indigo-800 border border-indigo-100">3. Penalaran Kritis</div>
+          <div class="p-3 rounded-2xl bg-purple-50 text-purple-800 border border-purple-100">4. Kreativitas</div>
+          <div class="p-3 rounded-2xl bg-orange-50 text-orange-800 border border-orange-100">5. Kolaborasi</div>
+          <div class="p-3 rounded-2xl bg-emerald-50 text-emerald-800 border border-emerald-100">6. Kemandirian</div>
+          <div class="p-3 rounded-2xl bg-rose-50 text-rose-800 border border-rose-100">7. Kesehatan</div>
+          <div class="p-3 rounded-2xl bg-amber-50 text-amber-800 border border-amber-100">8. Komunikasi</div>
+        </div>
+      </div>
+
+      <!-- 4 Kerangka Praktik Terhubung -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h4 class="font-display font-bold text-lg text-sky-700 mb-2">1. Praktik Pedagogis</h4>
+          <p class="text-sm text-slate-600">Pembelajaran berbasis konteks (inquiry & refleksi) dengan alur <strong>Memahami → Mengaplikasi → Merefleksi</strong> agar siswa tidak sekadar menghafal istilah IPS.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h4 class="font-display font-bold text-lg text-teal-700 mb-2">2. Kemitraan Pembelajaran</h4>
+          <p class="text-sm text-slate-600">Setiap bab menyertakan saran diskusi hangat bersama <strong>orang tua, teman sebaya, atau warga sekitar</strong> untuk memperkaya sudut pandang nyata.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h4 class="font-display font-bold text-lg text-orange-700 mb-2">3. Lingkungan Pembelajaran</h4>
+          <p class="text-sm text-slate-600">Tampilan terang, rapi, minim distraksi, responsif di HP/tablet/laptop, serta mendukung suasana positif yang aman untuk mencoba dan belajar dari kesalahan.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h4 class="font-display font-bold text-lg text-indigo-700 mb-2">4. Pemanfaatan Teknologi Digital</h4>
+          <p class="text-sm text-slate-600">Terhubung ke sumber resmi <strong>SIBI Kemendikdasmen, video edukasi YouTube, dan artikel ilmiah</strong>, serta evaluasi digital mandiri tanpa biaya API.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="mt-14 border-t border-slate-200 bg-white/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
+      <div class="font-semibold text-slate-700">Social Station © 2026 — Media Belajar IPS SMP Mandiri</div>
+      <div>Siap dipublikasikan melalui <strong>GitHub Pages</strong> • Tanpa API Key • Progres Lokal</div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CUSTOM MODAL: PROFILE NAME
+       ========================================================= -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-display font-extrabold text-xl text-slate-900">Halo! Siapa nama panggilanmu?</h3>
+      <p class="text-sm text-slate-600">Nama ini hanya disimpan di perangkatmu agar pengalaman belajar di Social Station terasa lebih personal.</p>
+      <input type="text" id="inputStudentName" maxlength="24" placeholder="Contoh: Rina, Budi, Dafa..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-sky-500 outline-none" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeProfileModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Batal</button>
+        <button onclick="saveStudentName()" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM TOAST / MESSAGE BOX (No alert/confirm!)
+       ========================================================= -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 transition-all">
+    <span id="toastIcon">✅</span>
+    <span id="toastText">Berhasil disimpan!</span>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM CONFIRM RESET MODAL
+       ========================================================= -->
+  <div id="resetConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="font-display font-extrabold text-xl text-rose-700">Reset Semua Progres?</h3>
+      <p class="text-sm text-slate-600">Seluruh tanda selesai membaca bab, riwayat nilai kuis, dan daftar soal yang salah akan dihapus dari perangkat ini.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Batal</button>
+        <button onclick="executeResetProgress()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA & APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATA MATERI IPS SMP (KELAS 7, 8, 9 — 12 BAB LENGKAP)
+    // ---------------------------------------------------------
+    const MATERI_DATA = [
+      // ==================== KELAS 7 ====================
+      {
+        id: "k7-b1", grade: 7, icon: "🏠",
+        title: "Keluarga Awal Kehidupan",
+        subtitle: "Lokasi, Konektivitas Antarruang & Sosialisasi",
+        berkesadaran: "Siswa mampu menjelaskan lokasi tempat tinggal, memahami interaksi antarruang, serta menyadari peran keluarga sebagai agen sosialisasi pertama.",
+        bermakna: "Rumah adalah tempat pertama kita belajar sopan santun, mengenal alamat, dan melihat bagaimana barang kebutuhan datang dari berbagai daerah.",
+        summary: [
+          "<strong>Lokasi Absolut & Relatif:</strong> Lokasi absolut bersifat tetap berdasarkan garis lintang dan bujur (Indonesia: 6°LU–11°LS dan 95°BT–141°BT), sedangkan lokasi relatif berubah tergantung kondisi sekitarnya.",
+          "<strong>Konektivitas Antarruang:</strong> Perbedaan potensi wilayah mendorong terjadinya interaksi (saling melengkapi, kesempatan antara, dan kemudahan transfer) misalnya desa pemasok sayur ke kota.",
+          "<strong>Sosialisasi Primer:</strong> Keluarga mengajarkan norma, bahasa, nilai kejujuran, dan kebiasaan dasar sebelum anak mengenal sekolah dan masyarakat luas."
+        ],
+        example: {
+          question: "Desa Sukamaju menghasilkan banyak cabai, sedangkan Kota Harmoni membutuhkan cabai dan memproduksi pupuk. Apa dampak konektivitas antarruang yang terjadi?",
+          memahami: "Dua wilayah memiliki potensi sumber daya yang berbeda sehingga saling membutuhkan (regional complementary).",
+          mengaplikasi: "Terjadi arus distribusi cabai dari desa ke kota dan pupuk dari kota ke desa melalui jalan dan transportasi.",
+          merefleksi: "Kerja sama antarwilayah membuat kehidupan masyarakat saling terbantu; karena itu menjaga kelancaran infrastruktur sangat penting."
+        },
+        holistik: {
+          pikir: "Amati 3 barang di rumahmu, lalu cari tahu dari daerah mana barang tersebut berasal.",
+          hati: "Ucapkan terima kasih kepada orang tua atas nilai kebaikan yang mereka ajarkan sejak kecil.",
+          rasa: "Gambarlah peta sederhana (denah) rute dari rumah menuju sekolahmu dengan warna menarik.",
+          raga: "Lakukan peregangan bahu & leher 30 detik sambil menarik napas dalam sebelum lanjut belajar."
+        },
+        kemitraan: "Diskusikan bersama orang tua tentang silsilah keluarga dan cerita masa kecil di daerah asal.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-vii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+7+kurikulum+merdeka+keluarga+awal+kehidupan",
+          journal: "https://scholar.google.com/scholar?q=sosialisasi+keluarga+dan+konektivitas+antarruang+IPS+SMP"
+        }
+      },
+      {
+        id: "k7-b2", grade: 7, icon: "🌿",
+        title: "Keberagaman Lingkungan Sekitar",
+        subtitle: "Pencemaran, Pembiasaan Melestarikan & Interaksi",
+        berkesadaran: "Siswa memahami jenis pencemaran lingkungan serta mampu mengidentifikasi kebiasaan sederhana untuk melestarikan alam.",
+        bermakna: "Udara bersih, air jernih, dan halaman sekolah yang asri berawal dari keputusan kecil kita membuang sampah pada tempatnya.",
+        summary: [
+          "<strong>Berkenalan dengan Lingkungan:</strong> Lingkungan alam meliputi udara, air, tanah, flora, dan fauna yang saling memengaruhi keseimbangan ekosistem.",
+          "<strong>Pencemaran Lingkungan:</strong> Terbagi menjadi pencemaran udara (asap kendaraan), air (limbah plastik/deterjen), dan tanah (sampah anorganik).",
+          "<strong>Interaksi Sosial di Masyarakat:</strong> Bentuk interaksi asosiatif (kerja sama, gotong royong) membantu menjaga kelestarian lingkungan bersama."
+        ],
+        example: {
+          question: "Di sekitar selokan sekolah banyak ditemukan botol plastik sehingga air meluap saat hujan. Langkah bijak apa yang bisa dilakukan siswa?",
+          memahami: "Sampah plastik yang menumpuk menghambat aliran air dan menyebabkan banjir lokal (pencemaran air & tanah).",
+          mengaplikasi: "Mengadakan kerja bakti membersihkan selokan serta membawa botol minum isi ulang (tumbler) untuk mengurangi plastik.",
+          merefleksi: "Kebiasaan kecil yang dilakukan bersama-sama akan memberi dampak besar bagi kenyamanan dan kesehatan seluruh warga sekolah."
+        },
+        holistik: {
+          pikir: "Bandingkan waktu urai sampah daun dengan botol plastik dalam ekosistem tanah.",
+          hati: "Renungkan bagaimana perasaanmu jika lingkungan rumah selalu bersih dan bebas bau.",
+          rasa: "Buat slogan pendek yang menggembirakan untuk mengajak teman membawa tumbler.",
+          raga: "Berdiri sejenak, rapikan meja belajarmu, dan buang sampah yang tidak terpakai."
+        },
+        kemitraan: "Ajak satu teman sekelas berkomitmen tidak memakai sedotan plastik selama seminggu.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-vii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+7+keberagaman+lingkungan+sekitar",
+          journal: "https://scholar.google.com/scholar?q=pelestarian+lingkungan+hidup+siswa+SMP"
+        }
+      },
+      {
+        id: "k7-b3", grade: 7, icon: "💰",
+        title: "Potensi Ekonomi Lingkungan",
+        subtitle: "Kegiatan Ekonomi, Permintaan, Penawaran & Pasar",
+        berkesadaran: "Siswa mampu membedakan produksi, distribusi, dan konsumsi serta memahami mekanisme pasar secara sederhana.",
+        bermakna: "Setiap kali kita jajan di kantin atau membeli alat tulis, kita sebenarnya sedang berperan sebagai pelaku ekonomi!",
+        summary: [
+          "<strong>Potensi Sumber Daya:</strong> Meliputi sumber daya hutan, tambang, dan kemaritiman yang perlu dikelola secara lestari.",
+          "<strong>Kegiatan Ekonomi:</strong> Produksi (menghasilkan barang/jasa), Distribusi (menyalurkan), dan Konsumsi (menggunakan).",
+          "<strong>Permintaan & Penawaran:</strong> Harga suatu barang di pasar dipengaruhi oleh keseimbangan antara jumlah yang diminta pembeli dan yang ditawarkan penjual."
+        ],
+        example: {
+          question: "Menjelang tahun ajaran baru, permintaan buku tulis naik tajam sementara stok toko terbatas. Apa yang biasanya terjadi pada harga?",
+          memahami: "Hukum permintaan dan penawaran menjelaskan interaksi antara kebutuhan pembeli dan ketersediaan barang.",
+          mengaplikasi: "Harga buku cenderung naik karena banyak pembeli bersaing mendapatkan stok yang terbatas.",
+          merefleksi: "Sebagai konsumen cerdas, kita bisa merencanakan pembelian lebih awal agar pengeluaran tetap hemat."
+        },
+        holistik: {
+          pikir: "Sebutkan 2 contoh pekerjaan produksi, distribusi, dan konsumsi di dekat rumahmu.",
+          hati: "Hargai setiap profesi yang membantu memenuhi kebutuhan kita sehari-hari.",
+          rasa: "Rancang daftar kebutuhan prioritas minggu ini agar terhindar dari belanja berlebihan.",
+          raga: "Regangkan jari-jari tangan selama 15 detik setelah menulis catatan."
+        },
+        kemitraan: "Tanyakan kepada orang tua bagaimana cara keluarga mengatur skala prioritas belanja bulanan.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-vii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+7+potensi+ekonomi+lingkungan",
+          journal: "https://scholar.google.com/scholar?q=kegiatan+ekonomi+dan+literasi+keuangan+siswa+SMP"
+        }
+      },
+      {
+        id: "k7-b4", grade: 7, icon: "🤝",
+        title: "Pemberdayaan Masyarakat",
+        subtitle: "Keragaman Sosial Budaya & Literasi Keuangan",
+        berkesadaran: "Siswa mampu menghargai keragaman budaya lokal serta memahami dasar pengelolaan keuangan pribadi yang bijak.",
+        bermakna: "Menyisihkan sebagian uang saku untuk ditabung adalah bentuk pemberdayaan diri menuju masa depan yang mandiri.",
+        summary: [
+          "<strong>Keragaman Sosial Budaya:</strong> Indonesia kaya akan suku, bahasa daerah, tarian, dan rumah adat yang dipersatukan semboyan Bhinneka Tunggal Ika.",
+          "<strong>Pemberdayaan Komunitas:</strong> Upaya meningkatkan kemampuan masyarakat lokal agar mandiri melalui pelatihan, koperasi, dan UMKM.",
+          "<strong>Literasi Keuangan:</strong> Kemampuan membedakan kebutuhan vs keinginan, menabung, serta memahami pendapatan dan pengeluaran."
+        ],
+        example: {
+          question: "Dina mendapat uang saku Rp15.000. Ia butuh buku catatan Rp8.000 dan ingin membeli gantungan kunci Rp10.000. Keputusan apa yang bijak?",
+          memahami: "Uang yang tersedia terbatas sehingga perlu membedakan antara kebutuhan utama dan keinginan.",
+          mengaplikasi: "Dina mendahulukan membeli buku catatan Rp8.000 dan menabung sisa Rp7.000.",
+          merefleksi: "Mengendalikan keinginan membantu kita terbiasa disiplin dan siap saat ada kebutuhan mendadak."
+        },
+        holistik: {
+          pikir: "Hitung berapa tabunganmu jika menyisihkan Rp2.000 setiap hari selama 30 hari.",
+          hati: "Syukuri budaya daerahmu dan hormati adat teman yang berbeda latar belakang.",
+          rasa: "Cari satu keunikan tradisi daerah asalmu yang menurutmu paling membanggakan.",
+          raga: "Berjalan ringan di sekitar ruangan selama 1 menit untuk menyegarkan pikiran."
+        },
+        kemitraan: "Ceritakan satu cita-cita atau barang impian yang ingin kamu capai dengan menabung bersama keluarga.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-vii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+7+pemberdayaan+masyarakat+literasi+keuangan",
+          journal: "https://scholar.google.com/scholar?q=pemberdayaan+masyarakat+dan+keragaman+budaya+Indonesia"
+        }
+      },
+
+      // ==================== KELAS 8 ====================
+      {
+        id: "k8-b1", grade: 8, icon: "🗺️",
+        title: "Kondisi Geografis & Pelestarian SDA",
+        subtitle: "Letak Geografis, Iklim Tropis & Pengelolaan SDA",
+        berkesadaran: "Siswa mampu menganalisis pengaruh letak geografis terhadap iklim Indonesia serta pentingnya pelestarian sumber daya alam.",
+        bermakna: "Keindahan pantai, gunung, dan kekayaan rempah Indonesia ada karena posisi geografis negara kita yang sangat strategis.",
+        summary: [
+          "<strong>Letak Strategis Indonesia:</strong> Terletak di antara dua benua (Asia dan Australia) serta dua samudra (Hindia dan Pasifik), menjadikannya jalur perdagangan dunia.",
+          "<strong>Sumber Daya Alam (SDA):</strong> Terbagi menjadi SDA dapat diperbarui (air, hutan, tenaga surya) dan tidak dapat diperbarui (minyak bumi, batu bara).",
+          "<strong>Pemanfaatan Berkelanjutan:</strong> Pengelolaan SDA harus memperhatikan daya dukung lingkungan agar tetap dapat dinikmati generasi mendatang."
+        ],
+        example: {
+          question: "Mengapa pemanfaatan panel surya dan tenaga angin semakin didorong dibanding batu bara?",
+          memahami: "Batu bara adalah SDA tak terbarukan yang menghasilkan emisi, sedangkan surya dan angin terbarukan serta ramah lingkungan.",
+          mengaplikasi: "Penggunaan energi terbarukan membantu mengurangi polusi udara dan ketergantungan pada bahan bakar fosil.",
+          merefleksi: "Kita dapat mendukung transisi energi mulai dari menghemat listrik di rumah setiap hari."
+        },
+        holistik: {
+          pikir: "Jelaskan mengapa posisi silang Indonesia menguntungkan sektor pariwisata dan perdagangan.",
+          hati: "Tumbuhkan rasa bangga sekaligus tanggung jawab menjaga kelestarian alam Indonesia.",
+          rasa: "Bayangkan suasana desa hijau dengan udara segar dan energi bersih.",
+          raga: "Matikan lampu atau alat elektronik di sekitarmu yang tidak sedang digunakan."
+        },
+        kemitraan: "Diskusikan dengan teman mengenai satu contoh kerusakan lingkungan di daerahmu dan solusinya.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-viii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+8+kondisi+geografis+pelestarian+SDA",
+          journal: "https://scholar.google.com/scholar?q=pemanfaatan+sumber+daya+alam+berkelanjutan+Indonesia"
+        }
+      },
+      {
+        id: "k8-b2", grade: 8, icon: "🌈",
+        title: "Kemajemukan Masyarakat Indonesia",
+        subtitle: "Keragaman Budaya, Mobilitas Sosial & Integrasi",
+        berkesadaran: "Siswa mampu memahami makna masyarakat majemuk, faktor pendorong mobilitas sosial, dan cara menjaga integrasi sosial.",
+        bermakna: "Di sekolah saja kita bertemu teman dengan hobi, suku, dan bahasa berbeda. Perbedaan adalah kekayaan untuk saling belajar.",
+        summary: [
+          "<strong>Faktor Kemajemukan:</strong> Keadaan geografis kepulauan, letak strategis jalur perdagangan, dan perbedaan kondisi alam melahirkan ragam suku dan budaya.",
+          "<strong>Mobilitas Sosial:</strong> Perpindahan posisi sosial seseorang atau kelompok (vertikal naik/turun maupun horizontal).",
+          "<strong>Integrasi Sosial:</strong> Proses penyesuaian unsur-unsur berbeda menjadi satu kesatuan yang harmonis melalui toleransi dan komunikasi."
+        ],
+        example: {
+          question: "Seorang siswa dari keluarga sederhana rajin belajar, meraih beasiswa, lalu menjadi dokter yang membantu desanya. Jenis mobilitas apakah ini?",
+          memahami: "Mobilitas sosial vertikal naik (social climbing) adalah peningkatan status sosial ekonomi.",
+          mengaplikasi: "Pendidikan menjadi salah satu saluran utama untuk meraih mobilitas sosial naik.",
+          merefleksi: "Kerja keras dan sikap pantang menyerah membuka peluang perubahan hidup yang lebih baik."
+        },
+        holistik: {
+          pikir: "Sebutkan 2 faktor yang mempercepat integrasi sosial di lingkungan sekolah.",
+          hati: "Praktikkan sikap mendengarkan tanpa memotong pembicaraan saat teman menyampaikan pendapat.",
+          rasa: "Tuliskan satu ucapan positif untuk teman yang berbeda hobi atau daerah asal.",
+          raga: "Lakukan peregangan lengan ke atas selama 20 detik."
+        },
+        kemitraan: "Tanyakan pada teman sebangku tentang makanan tradisional favorit dari daerah keluarganya.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-viii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+8+kemajemukan+masyarakat+Indonesia",
+          journal: "https://scholar.google.com/scholar?q=mobilitas+sosial+dan+integrasi+masyarakat+majemuk"
+        }
+      },
+      {
+        id: "k8-b3", grade: 8, icon: "🇮🇩",
+        title: "Nasionalisme & Jati Diri Bangsa",
+        subtitle: "Kolonialisme, Pergerakan Nasional & Semangat Persatuan",
+        berkesadaran: "Siswa memahami latar belakang lahirnya pergerakan nasional Indonesia dan meneladani semangat persatuan para pahlawan.",
+        bermakna: "Kemerdekaan hari ini lahir dari persatuan pemuda lintas daerah. Pelajar masa kini meneruskannya lewat prestasi dan kejujuran.",
+        summary: [
+          "<strong>Kedatangan Bangsa Barat:</strong> Didorong semboyan 3G (Gold, Glory, Gospel) dan pencarian rempah-rempah di Nusantara.",
+          "<strong>Perubahan Strategi Perjuangan:</strong> Dari perlawanan fisik kedaerahan menjadi perjuangan diplomasi, organisasi modern, dan pendidikan (sejak Budi Utomo 1908).",
+          "<strong>Sumpah Pemuda 1928:</strong> Ikrar satu tanah air, satu bangsa, dan satu bahasa Indonesia sebagai fondasi persatuan nasional."
+        ],
+        example: {
+          question: "Mengapa perlawanan rakyat sebelum tahun 1908 sering mengalami kegagalan?",
+          memahami: "Perlawanan awal masih bersifat kedaerahan, terpisah-pisah, dan bergantung pada satu tokoh pemimpin.",
+          mengaplikasi: "Sejak 1908, perjuangan mulai terorganisir secara nasional sehingga jauh lebih kuat dan terarah.",
+          merefleksi: "Persatuan dan kerja sama jauh lebih kuat dibandingkan berjalan sendiri-sendiri."
+        },
+        holistik: {
+          pikir: "Bandingkan strategi perjuangan sebelum dan sesudah berdirinya Budi Utomo 1908.",
+          hati: "Hargai jasa para pahlawan dengan menggunakan bahasa Indonesia yang baik dan sopan.",
+          rasa: "Dengarkan atau nyanyikan dalam hati satu lagu nasional favoritmu.",
+          raga: "Berdiri tegak dengan postur bahu terbuka dan tarik napas penuh 3 kali."
+        },
+        kemitraan: "Diskusikan bersama orang tua bagaimana cara pelajar masa kini menunjukkan sikap nasionalisme.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-viii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+8+nasionalisme+jati+diri+bangsa",
+          journal: "https://scholar.google.com/scholar?q=pergerakan+nasional+Indonesia+sumpah+pemuda+IPS"
+        }
+      },
+      {
+        id: "k8-b4", grade: 8, icon: "📈",
+        title: "Pembangunan Perekonomian Indonesia",
+        subtitle: "Pertumbuhan Ekonomi, Pemerataan & Perdagangan Internasional",
+        berkesadaran: "Siswa memahami perbedaan pertumbuhan dan pembangunan ekonomi serta peran perdagangan internasional bagi kesejahteraan bangsa.",
+        bermakna: "Produk buatan Indonesia seperti batik, kopi, dan kerajinan kayu dapat dikenal dunia berkat ekspor dan kreativitas anak bangsa.",
+        summary: [
+          "<strong>Pertumbuhan vs Pembangunan:</strong> Pertumbuhan fokus pada kenaikan output (PDB), sedangkan pembangunan mencakup pemerataan pendapatan, pendidikan, dan kesehatan.",
+          "<strong>Lembaga Keuangan:</strong> Bank dan lembaga keuangan bukan bank membantu masyarakat menabung, bertransaksi, dan mengakses modal usaha.",
+          "<strong>Ekspor & Impor:</strong> Ekspor menjual barang ke luar negeri untuk menambah devisa; impor membeli barang yang belum mencukupi di dalam negeri."
+        ],
+        example: {
+          question: "Mengapa suatu negara tetap perlu mendorong peningkatan kualitas sumber daya manusia (pendidikan & kesehatan) dalam pembangunan ekonomi?",
+          memahami: "Pembangunan ekonomi bukan hanya angka produksi, tetapi peningkatan kualitas hidup masyarakat.",
+          mengaplikasi: "SDM yang sehat dan terampil akan menghasilkan inovasi, meningkatkan daya saing ekspor, dan membuka lapangan kerja.",
+          merefleksi: "Belajar dengan sungguh-sungguh hari ini adalah investasi terbaik untuk masa depan bangsa."
+        },
+        holistik: {
+          pikir: "Sebutkan 2 produk unggulan Indonesia yang sering diekspor ke luar negeri.",
+          hati: "Dukung produk UMKM lokal agar pelaku usaha kecil semakin berdaya.",
+          rasa: "Rancang ide singkat produk lokal kreatif dari daerahmu.",
+          raga: "Putar pergelangan tangan dan kaki perlahan selama 20 detik."
+        },
+        kemitraan: "Cari 1 produk lokal di rumahmu dan diskusikan keunggulannya bersama anggota keluarga.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-viii",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+8+pembangunan+perekonomian+Indonesia",
+          journal: "https://scholar.google.com/scholar?q=pertumbuhan+ekonomi+dan+perdagangan+internasional+Indonesia"
+        }
+      },
+
+      // ==================== KELAS 9 ====================
+      {
+        id: "k9-b1", grade: 9, icon: "🌍",
+        title: "Manusia dan Perubahan",
+        subtitle: "Perubahan Sosial, Modernisasi & Globalisasi",
+        berkesadaran: "Siswa mampu menganalisis bentuk perubahan sosial dan menyikapi arus globalisasi secara bijak dan kritis.",
+        bermakna: "Cara kita berkomunikasi, belajar, dan berbelanja berubah sangat cepat. Kuncinya adalah tetap memegang nilai luhur budaya bangsa.",
+        summary: [
+          "<strong>Bentuk Perubahan Sosial:</strong> Berdasarkan waktu (evolusi/lambat & revolusi/cepat), pengaruh (besar & kecil), serta perencanaan (direncanakan & tidak direncanakan).",
+          "<strong>Modernisasi:</strong> Perubahan dari pola hidup tradisional menuju pola hidup yang lebih efektif, rasional, dan berbasis ilmu pengetahuan.",
+          "<strong>Globalisasi:</strong> Mendunianya informasi, budaya, dan ekonomi sehingga batas antarnegara terasa makin dekat."
+        ],
+        example: {
+          question: "Media sosial memudahkan siswa mencari sumber belajar global, tetapi juga berisiko menyebarkan hoaks. Bagaimana sikap kritis yang tepat?",
+          memahami: "Globalisasi membawa dampak positif (akses ilmu) dan tantangan negatif (disinformasi).",
+          mengaplikasi: "Selalu memeriksa kebenaran informasi (cek fakta), memilih sumber kredibel, dan tidak mudah membagikan berita yang belum pasti.",
+          merefleksi: "Teknologi adalah alat; kitalah yang menentukan apakah ia membawa manfaat atau masalah."
+        },
+        holistik: {
+          pikir: "Sebutkan 1 dampak positif dan 1 dampak negatif globalisasi yang paling kamu rasakan.",
+          hati: "Gunakan bahasa yang santun saat berinteraksi di ruang digital.",
+          rasa: "Ciptakan satu ide pelestarian budaya lokal menggunakan media modern.",
+          raga: "Istirahatkan mata 20 detik dengan melihat objek berjarak jauh (aturan 20-20-20)."
+        },
+        kemitraan: "Bandingkan pengalaman sekolah orang tua dahulu dengan pengalaman belajarmu sekarang.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-ix",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+9+manusia+dan+perubahan+globalisasi",
+          journal: "https://scholar.google.com/scholar?q=dampak+globalisasi+dan+perubahan+sosial+pelajar"
+        }
+      },
+      {
+        id: "k9-b2", grade: 9, icon: "💳",
+        title: "Perkembangan Ekonomi Digital",
+        subtitle: "Uang Digital, E-Commerce & Literasi Finansial Modern",
+        berkesadaran: "Siswa memahami evolusi uang menuju transaksi digital serta pentingnya keamanan data dan literasi finansial.",
+        bermakna: "Belanja daring dan QRIS sangat praktis, tetapi membutuhkan kewaspadaan agar tidak terjebak penipuan siber atau sifat konsumtif.",
+        summary: [
+          "<strong>Perkembangan Uang:</strong> Berawal dari barter, uang barang, uang logam/kertas, hingga uang elektronik (e-money/QRIS).",
+          "<strong>Ekonomi Digital:</strong> Aktivitas ekonomi yang memanfaatkan internet, platform e-commerce, dan teknologi finansial (fintech).",
+          "<strong>Keamanan Transaksi Digital:</strong> Menjaga kerahasiaan PIN/OTP, memeriksa keaslian toko daring, dan menghindari tautan mencurigakan."
+        ],
+        example: {
+          question: "Seseorang menerima pesan WhatsApp berhadiah yang meminta kode OTP akun pembayaran. Apa tindakan yang paling aman?",
+          memahami: "Kode OTP adalah kunci keamanan pribadi yang tidak boleh dibagikan kepada siapa pun.",
+          mengaplikasi: "Abaikan pesan tersebut, jangan mengklik tautan, dan laporkan atau blokir nomor pengirim.",
+          merefleksi: "Kecerdasan digital melindungi diri sendiri dan keluarga dari kerugian finansial."
+        },
+        holistik: {
+          pikir: "Bandingkan kelebihan dan risiko pembayaran tunai dibanding non-tunai (QRIS).",
+          hati: "Bangun kebiasaan belanja sesuai kebutuhan, bukan sekadar karena diskon kilat.",
+          rasa: "Rancang poster edukasi singkat bertema 'Awas Penipuan OTP!'.",
+          raga: "Tarik bahu ke belakang dan regangkan punggung selama 20 detik."
+        },
+        kemitraan: "Bantu orang tua memahami cara mengenali tautan penipuan di pesan singkat.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-ix",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+9+perkembangan+ekonomi+digital",
+          journal: "https://scholar.google.com/scholar?q=ekonomi+digital+dan+literasi+keuangan+remaja"
+        }
+      },
+      {
+        id: "k9-b3", grade: 9, icon: "🏗️",
+        title: "Tantangan Pembangunan Indonesia",
+        subtitle: "Pembangunan Berkelanjutan, Kesenjangan & SDM Unggul",
+        berkesadaran: "Siswa mampu memahami tantangan pembangunan nasional Indonesia dan pentingnya pembangunan yang merata serta berkelanjutan.",
+        bermakna: "Setiap generasi punya peran membangun Indonesia yang lebih maju, adil, dan ramah lingkungan.",
+        summary: [
+          "<strong>Tolok Ukur Kemajuan:</strong> Indeks Pembangunan Manusia (IPM) mengukur tiga aspek utama: kesehatan, pendidikan, dan standar hidup layak.",
+          "<strong>Tantangan Pembangunan:</strong> Kesenjangan antarwilayah, pengangguran, perubahan iklim, dan kebutuhan penguasaan teknologi.",
+          "<strong>Potensi Bonus Demografi:</strong> Banyaknya penduduk usia produktif menjadi peluang besar jika dibarengi kualitas pendidikan dan keterampilan."
+        ],
+        example: {
+          question: "Apa yang dimaksud dengan bonus demografi dan bagaimana Indonesia bisa memanfaatkannya dengan optimal?",
+          memahami: "Bonus demografi adalah kondisi ketika jumlah penduduk usia produktif (15–64 tahun) lebih besar dari usia tidak produktif.",
+          mengaplikasi: "Memperkuat pendidikan vokasi, literasi digital, kesehatan, dan kewirausahaan bagi generasi muda.",
+          merefleksi: "Sebagai generasi muda, disiplin belajar hari ini adalah kontribusi nyata menyongsong Indonesia Emas."
+        },
+        holistik: {
+          pikir: "Sebutkan 3 indikator utama yang membentuk Indeks Pembangunan Manusia (IPM).",
+          hati: "Tumbuhkan kepedulian terhadap ketimpangan fasilitas pendidikan di daerah terpencil.",
+          rasa: "Tuliskan 1 mimpi kontribusimu untuk Indonesia 10 tahun mendatang.",
+          raga: "Minum segelas air putih agar otak tetap fokus dan terhidrasi."
+        },
+        kemitraan: "Diskusikan dengan teman kelompok tentang satu masalah di lingkungan sekitarmu dan ide solusinya.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-ix",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+9+tantangan+pembangunan+Indonesia",
+          journal: "https://scholar.google.com/scholar?q=tantangan+pembangunan+berkelanjutan+dan+bonus+demografi+Indonesia"
+        }
+      },
+      {
+        id: "k9-b4", grade: 9, icon: "🌐",
+        title: "Kerja Sama Dunia",
+        subtitle: "Bilateral, Regional, Multilateral & Tujuan Pembangunan (SDGs)",
+        berkesadaran: "Siswa memahami bentuk kerja sama internasional serta peran aktif Indonesia dalam perdamaian dan tujuan pembangunan berkelanjutan (SDGs).",
+        bermakna: "Isu besar seperti perubahan iklim dan perdamaian dunia tidak bisa diselesaikan satu negara sendirian—semua bangsa perlu berkolaborasi.",
+        summary: [
+          "<strong>Bentuk Kerja Sama:</strong> Bilateral (2 negara), Regional (satu kawasan, misal ASEAN), dan Multilateral (banyak negara, misal PBB).",
+          "<strong>Peran Indonesia:</strong> Pelopor Gerakan Non-Blok, salah satu pendiri ASEAN, dan aktif mengirim pasukan perdamaian dunia.",
+          "<strong>SDGs (Tujuan Pembangunan Berkelanjutan):</strong> 17 tujuan global PBB tahun 2030 untuk mengakhiri kemiskinan, melindungi bumi, dan menyejahterakan manusia."
+        ],
+        example: {
+          question: "Mengapa Indonesia aktif dalam kerja sama ASEAN di bidang pendidikan, ekonomi, dan penanganan bencana?",
+          memahami: "ASEAN adalah kerja sama regional di Asia Tenggara yang bertujuan menciptakan stabilitas dan kemajuan bersama.",
+          mengaplikasi: "Pertukaran pelajar, perdagangan bebas kawasan, dan bantuan kemanusiaan saling menguatkan negara anggota.",
+          merefleksi: "Sikap saling menolong dalam skala kecil di kelas mencerminkan semangat kolaborasi global di tingkat dunia."
+        },
+        holistik: {
+          pikir: "Bedakan contoh kerja sama bilateral, regional, dan multilateral.",
+          hati: "Hargai perbedaan budaya antarbangsa sebagai kekayaan kemanusiaan.",
+          rasa: "Pilih 1 tujuan SDGs yang paling dekat dengan kehidupanmu sehari-hari.",
+          raga: "Tersenyumlah, tarik napas panjang, dan tepuk tangan untuk dirimu yang sudah belajar dengan hebat!"
+        },
+        kemitraan: "Cari satu berita terbaru tentang kerja sama Indonesia dengan negara lain dan ceritakan singkat pada teman.",
+        resources: {
+          ebook: "https://buku.kemdikbud.go.id/katalog/ilmu-pengetahuan-sosial-untuk-smp-kelas-ix",
+          youtube: "https://www.youtube.com/results?search_query=IPS+kelas+9+kerja+sama+dunia+SDGs",
+          journal: "https://scholar.google.com/scholar?q=peran+Indonesia+dalam+ASEAN+dan+SDGs"
+        }
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. BANK SOAL (36 SOAL — 12 PER KELAS, DENGAN PEMBAHASAN BERTAHAP)
+    // ---------------------------------------------------------
+    const QUESTION_BANK = [
+      // -------- KELAS 7 (12 SOAL) --------
+      { id: "q01", grade: 7, topic: "Keluarga Awal Kehidupan", level: "Memahami",
+        q: "Letak suatu wilayah yang ditentukan oleh garis lintang dan garis bujur serta bersifat tetap disebut lokasi ...",
+        options: ["Absolut", "Relatif", "Strategis", "Geomorfologis"], answer: 0,
+        explain: {ahami: "Lokasi absolut berpatokan pada koordinat astronomis yang tidak berubah.", aplikasi: "Contohnya letak Indonesia di 6°LU–11°LS dan 95°BT–141°BT.", refleksi: "Memahami koordinat membantu kita membaca peta digital secara akurat."} },
+      { id: "q02", grade: 7, topic: "Keluarga Awal Kehidupan", level: "Mengaplikasi",
+        q: "Desa penghasil sayuran menjual hasil panennya ke kota, sedangkan kota menjual alat pertanian ke desa. Kondisi ini menunjukkan adanya ...",
+        options: ["Saling melengkapi (regional complementary)", "Hambatan geografis mutlak", "Isolasi sosial budaya", "Persaingan tidak sehat"], answer: 0,
+        explain: {ahami: "Dua wilayah berbeda potensi saling membutuhkan.", aplikasi: "Alur jual-beli sayur dan alat pertanian mempererat konektivitas antarruang.", refleksi: "Kolaborasi antarwilayah membuat kebutuhan masyarakat terpenuhi."} },
+      { id: "q03", grade: 7, topic: "Keluarga Awal Kehidupan", level: "Merefleksi",
+        q: "Mengapa keluarga disebut sebagai agen sosialisasi primer bagi seorang anak?",
+        options: ["Karena keluarga adalah tempat pertama anak belajar nilai, norma, dan bahasa dasar", "Karena keluarga selalu memberikan uang saku tanpa batas", "Karena anak tidak membutuhkan sekolah setelah belajar di rumah", "Karena keluarga mengatur seluruh aturan negara"], answer: 0,
+        explain: {ahami: "Sosialisasi primer terjadi di lingkungan terdekat sejak awal kehidupan.", aplikasi: "Sopan santun dan kejujuran dibiasakan pertama kali oleh orang tua.", refleksi: "Kebiasaan baik dari rumah menjadi bekal saat bergaul di masyarakat."} },
+      { id: "q04", grade: 7, topic: "Keberagaman Lingkungan Sekitar", level: "Memahami",
+        q: "Berikut ini yang merupakan contoh pencemaran tanah adalah ...",
+        options: ["Menumpuknya sampah plastik dan limbah kimia berbahaya di tanah", "Menanam pohon buah di halaman sekolah", "Membuat kompos dari daun kering", "Menggunakan pupuk organik sesuai takaran"], answer: 0,
+        explain: {ahami: "Pencemaran tanah terjadi saat zat beracun atau limbah sulit terurai merusak kesuburan tanah.", aplikasi: "Sampah plastik membutuhkan waktu sangat lama untuk terurai.", refleksi: "Memilah sampah sejak dari rumah menjaga bumi tetap subur."} },
+      { id: "q05", grade: 7, topic: "Keberagaman Lingkungan Sekitar", level: "Mengaplikasi",
+        q: "Siswa kelas 7 mengadakan kerja bakti membersihkan taman sekolah agar kembali asri. Bentuk interaksi sosial tersebut termasuk ...",
+        options: ["Kerja sama (asosiatif)", "Konflik (disosiatif)", "Kontravensi", "Persaingan bebas"], answer: 0,
+        explain: {ahami: "Interaksi asosiatif mengarah pada persatuan dan kebaikan bersama.", aplikasi: "Gotong royong membersihkan taman adalah wujud kerja sama nyata.", refleksi: "Pekerjaan berat terasa ringan bila dikerjakan bersama dengan gembira."} },
+      { id: "q06", grade: 7, topic: "Keberagaman Lingkungan Sekitar", level: "Merefleksi",
+        q: "Membawa botol minum isi ulang (tumbler) ke sekolah setiap hari merupakan kebiasaan sederhana yang berdampak positif karena ...",
+        options: ["Mengurangi timbunan sampah plastik sekali pakai", "Menambah pengeluaran uang saku harian", "Menyulitkan teman yang suka jajan", "Menghambat kegiatan olahraga"], answer: 0,
+        explain: {ahami: "Botol plastik sekali pakai menjadi penyumbang terbesar sampah lingkungan.", aplikasi: "Memakai tumbler memangkas sampah plastik dari satu individu setiap hari.", refleksi: "Perubahan besar bagi bumi selalu dimulai dari kebiasaan kecil kita."} },
+      { id: "q07", grade: 7, topic: "Potensi Ekonomi Lingkungan", level: "Memahami",
+        q: "Kegiatan menyalurkan barang dari produsen hingga sampai ke tangan konsumen disebut ...",
+        options: ["Distribusi", "Produksi", "Konsumsi", "Investasi"], answer: 0,
+        explain: {ahami: "Tiga kegiatan ekonomi utama adalah produksi, distribusi, dan konsumsi.", aplikasi: "Kurir paket, pedagang pasar, dan sopir logistik menjalankan fungsi distribusi.", refleksi: "Tanpa distribusi, barang bagus dari pabrik tidak bisa kita nikmati di rumah."} },
+      { id: "q08", grade: 7, topic: "Potensi Ekonomi Lingkungan", level: "Mengaplikasi",
+        q: "Ketika musim hujan tiba, permintaan payung meningkat tajam namun stok toko terbatas. Dampak yang biasanya terjadi adalah ...",
+        options: ["Harga payung cenderung naik", "Harga payung turun menjadi gratis", "Toko langsung menutup usaha", "Payung tidak dibutuhkan masyarakat"], answer: 0,
+        explain: {ahami: "Keseimbangan pasar dipengaruhi oleh permintaan dan penawaran.", aplikasi: "Permintaan tinggi dengan stok terbatas mendorong kenaikan harga.", refleksi: "Merencanakan pembelian sebelum musim hujan membantu menghemat anggaran."} },
+      { id: "q09", grade: 7, topic: "Potensi Ekonomi Lingkungan", level: "Merefleksi",
+        q: "Mengapa sumber daya hutan dan laut harus dimanfaatkan secara berkelanjutan?",
+        options: ["Agar tetap lestari dan dapat dinikmati oleh generasi mendatang", "Supaya cepat habis dan diganti beton", "Agar hanya bisa digunakan satu kelompok saja", "Supaya harga barang menjadi sangat mahal"], answer: 0,
+        explain: {ahami: "Pemanfaatan berkelanjutan menjaga keseimbangan alam dan ekonomi.", aplikasi: "Tebang pilih dan larangan pukat harimau menjaga stok ikan dan pohon.", refleksi: "Alam adalah titipan untuk masa depan, bukan sekadar milik hari ini."} },
+      { id: "q10", grade: 7, topic: "Pemberdayaan Masyarakat", level: "Memahami",
+        q: "Semboyan bangsa Indonesia yang menggambarkan persatuan dalam keragaman suku dan budaya adalah ...",
+        options: ["Bhinneka Tunggal Ika", "Tut Wuri Handayani", "Ing Ngarsa Sung Tuladha", "Sumpah Pemuda"], answer: 0,
+        explain: {ahami: "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.", aplikasi: "Sikap saling menghormati teman beda budaya mewujudkan semboyan ini.", refleksi: "Keberagaman adalah kekuatan dan keindahan bangsa Indonesia."} },
+      { id: "q11", grade: 7, topic: "Pemberdayaan Masyarakat", level: "Mengaplikasi",
+        q: "Rafi memiliki uang saku Rp20.000. Ia perlu membeli buku tugas Rp12.000 dan ingin membeli mainan Rp15.000. Tindakan literasi keuangan yang bijak adalah ...",
+        options: ["Membeli buku tugas terlebih dahulu lalu menabung sisanya", "Meminjam uang teman untuk membeli mainan saja", "Tidak membeli buku tugas", "Menghabiskan seluruh uang untuk jajanan"], answer: 0,
+        explain: {ahami: "Literasi keuangan mengajarkan prioritas kebutuhan di atas keinginan.", aplikasi: "Buku tugas adalah kebutuhan belajar yang mendesak.", refleksi: "Disiplin mengatur uang sejak SMP membentuk kemandirian di masa depan."} },
+      { id: "q12", grade: 7, topic: "Pemberdayaan Masyarakat", level: "Merefleksi",
+        q: "Pelatihan keterampilan menjahit dan pengelolaan usaha mikro bagi warga desa bertujuan untuk ...",
+        options: ["Meningkatkan kemandirian dan kesejahteraan masyarakat", "Membuat warga bergantung penuh pada bantuan", "Menghilangkan budaya gotong royong", "Mengurangi jumlah pekerja terampil"], answer: 0,
+        explain: {ahami: "Pemberdayaan masyarakat berfokus pada peningkatan kapasitas warga.", aplikasi: "Keterampilan usaha membuka sumber penghasilan baru.", refleksi: "Ilmu yang dibagikan memberi manfaat jangka panjang bagi komunitas."} },
+
+      // -------- KELAS 8 (12 SOAL) --------
+      { id: "q13", grade: 8, topic: "Kondisi Geografis & Pelestarian SDA", level: "Memahami",
+        q: "Secara geografis, Indonesia terletak di antara dua benua dan dua samudra, yaitu ...",
+        options: ["Benua Asia–Australia serta Samudra Hindia–Pasifik", "Benua Eropa–Afrika serta Samudra Atlantik–Hindia", "Benua Amerika–Asia serta Samudra Pasifik–Arktik", "Benua Australia–Afrika serta Samudra Atlantik–Pasifik"], answer: 0,
+        explain: {ahami: "Posisi silang geografis menjadikan Indonesia strategis di jalur perdagangan dunia.", aplikasi: "Banyak kapal dagang internasional melintasi perairan Indonesia.", refleksi: "Letak strategis adalah anugerah yang perlu dikelola secara bijak."} },
+      { id: "q14", grade: 8, topic: "Kondisi Geografis & Pelestarian SDA", level: "Mengaplikasi",
+        q: "Contoh pemanfaatan sumber daya alam yang dapat diperbarui dan ramah lingkungan adalah ...",
+        options: ["Pembangkit listrik tenaga surya (PLTS)", "Pembakaran batu bara secara berlebihan", "Penebangan hutan liar tanpa reboisasi", "Pembuangan limbah pabrik ke sungai"], answer: 0,
+        explain: {ahami: "Energi surya tersedia berlimpah dan tidak menghasilkan emisi berbahaya.", aplikasi: "Pemasangan panel surya mengurangi polusi udara.", refleksi: "Beralih ke energi bersih membantu memperlambat pemanasan global."} },
+      { id: "q15", grade: 8, topic: "Kondisi Geografis & Pelestarian SDA", level: "Merefleksi",
+        q: "Mengapa reboisasi (penanaman kembali hutan) sangat penting bagi wilayah pegunungan?",
+        options: ["Mencegah tanah longsor, erosi, dan menjaga cadangan air tanah", "Menyebabkan udara menjadi semakin panas", "Mengurangi habitat alami satwa liar", "Menghambat penyerapan air hujan"], answer: 0,
+        explain: {ahami: "Akar pohon menahan struktur tanah dan menyerap air hujan.", aplikasi: "Hutan yang terjaga melindungi desa di lereng gunung dari bencana.", refleksi: "Merawat pohon berarti menjaga keselamatan hidup manusia juga."} },
+      { id: "q16", grade: 8, topic: "Kemajemukan Masyarakat Indonesia", level: "Memahami",
+        q: "Salah satu faktor geografis yang menyebabkan tingginya keragaman suku dan budaya di Indonesia adalah ...",
+        options: ["Indonesia berbentuk negara kepulauan dengan kondisi alam beragam", "Seluruh wilayah Indonesia hanya terdiri dari satu daratan kecil", "Tidak pernah ada pedagang asing yang singgah di Indonesia", "Semua daerah memiliki bahasa daerah yang sama"], answer: 0,
+        explain: {ahami: "Kondisi geografis pulau-pulau terpisah menumbuhkan adaptasi budaya yang unik.", aplikasi: "Setiap pulau memiliki rumah adat, pakaian, dan tradisi khas.", refleksi: "Menghargai perbedaan membuat kehidupan bermasyarakat semakin damai."} },
+      { id: "q17", grade: 8, topic: "Kemajemukan Masyarakat Indonesia", level: "Mengaplikasi",
+        q: "Seorang guru diangkat menjadi kepala sekolah karena prestasi dan dedikasinya. Peristiwa ini merupakan contoh mobilitas sosial ...",
+        options: ["Vertikal naik (social climbing)", "Vertikal turun (social sinking)", "Horizontal", "Geografis"], answer: 0,
+        explain: {ahami: "Mobilitas vertikal naik terjadi saat status atau jabatan seseorang meningkat.", aplikasi: "Kenaikan jabatan menjadi kepala sekolah menambah tanggung jawab dan status.", refleksi: "Prestasi dan ketekunan membuka peluang kemajuan bagi siapa saja."} },
+      { id: "q18", grade: 8, topic: "Kemajemukan Masyarakat Indonesia", level: "Merefleksi",
+        q: "Dalam masyarakat majemuk, sikap yang paling tepat untuk menjaga integrasi sosial di kelas adalah ...",
+        options: ["Saling menghormati pendapat dan berteman tanpa membeda-bedakan latar belakang", "Hanya mau bekerja kelompok dengan teman sedaerah", "Mengejek logat bicara teman yang berbeda", "Menghindari kegiatan kerja sama kelas"], answer: 0,
+        explain: {ahami: "Integrasi sosial terwujud melalui toleransi dan komunikasi sehat.", aplikasi: "Bekerja kelompok lintas latar belakang memperkaya ide dan kreativitas.", refleksi: "Persatuan dimulai dari sikap adil dan ramah di kelas sendiri."} },
+      { id: "q19", grade: 8, topic: "Nasionalisme & Jati Diri Bangsa", level: "Memahami",
+        q: "Semboyan kedatangan bangsa-bangsa Barat ke Nusantara untuk mencari kekayaan, kejayaan, dan penyebaran agama dikenal dengan istilah ...",
+        options: ["3G (Gold, Glory, Gospel)", "3R (Reduce, Reuse, Recycle)", "4 Sehat 5 Sempurna", "Gerakan Non-Blok"], answer: 0,
+        explain: {ahami: "Gold berarti kekayaan, Glory berarti kejayaan, dan Gospel berarti misi keagamaan.", aplikasi: "Monopoli rempah-rempah menjadi pendorong utama ekspedisi bangsa Barat.", refleksi: "Mempelajari sejarah mengajarkan kita menghargai nilai kemerdekaan."} },
+      { id: "q20", grade: 8, topic: "Nasionalisme & Jati Diri Bangsa", level: "Mengaplikasi",
+        q: "Perbedaan utama strategi perjuangan bangsa Indonesia sesudah berdirinya Budi Utomo tahun 1908 adalah ...",
+        options: ["Menggunakan organisasi modern, pendidikan, dan perjuangan yang bersifat nasional", "Hanya mengandalkan senjata tradisional di tiap kampung", "Menolak segala bentuk pendidikan bagi rakyat", "Berjuang secara terpisah tanpa komunikasi antarwilayah"], answer: 0,
+        explain: {ahami: "Tahun 1908 menandai era kebangkitan nasional melalui organisasi modern.", aplikasi: "Pendidikan menyatukan visi kemerdekaan lintas daerah.", refleksi: "Pengetahuan dan persatuan adalah kekuatan terbesar suatu bangsa."} },
+      { id: "q21", grade: 8, topic: "Nasionalisme & Jati Diri Bangsa", level: "Merefleksi",
+        q: "Wujud nyata pengamalan nilai Sumpah Pemuda bagi pelajar SMP di era sekarang adalah ...",
+        options: ["Bangga berbahasa Indonesia yang baik serta menjaga persatuan saat berdiskusi", "Menggunakan bahasa kasar di media sosial", "Membentuk kelompok eksklusif yang memusuhi teman lain", "Mengabaikan budaya lokal daerah"], answer: 0,
+        explain: {ahami: "Sumpah Pemuda menegaskan satu tanah air, satu bangsa, dan satu bahasa Indonesia.", aplikasi: "Berkomunikasi santun dengan bahasa Indonesia mempererat persatuan pelajar.", refleksi: "Semangat pemuda 1928 tetap relevan untuk masa kini."} },
+      { id: "q22", grade: 8, topic: "Pembangunan Perekonomian Indonesia", level: "Memahami",
+        q: "Kegiatan menjual barang atau jasa dari dalam negeri ke luar negeri disebut ...",
+        options: ["Ekspor", "Impor", "Barter", "Distribusi lokal"], answer: 0,
+        explain: {ahami: "Ekspor mendatangkan devisa bagi negara.", aplikasi: "Indonesia mengekspor kopi, kelapa sawit, dan produk kerajinan ke berbagai negara.", refleksi: "Produk lokal yang berkualitas tinggi mampu bersaing di pasar dunia."} },
+      { id: "q23", grade: 8, topic: "Pembangunan Perekonomian Indonesia", level: "Mengaplikasi",
+        q: "Mengapa pembangunan ekonomi suatu negara tidak cukup hanya mengukur kenaikan pendapatan, tetapi juga harus melihat pendidikan dan kesehatan?",
+        options: ["Karena pembangunan sejati bertujuan meningkatkan kualitas hidup masyarakat secara merata", "Karena pendidikan tidak berpengaruh pada pekerjaan", "Karena kesehatan hanya penting di kota besar", "Karena pendapatan saja sudah menyelesaikan semua masalah"], answer: 0,
+        explain: {ahami: "Pembangunan ekonomi memiliki dimensi sosial yang lebih luas daripada pertumbuhan angka.", aplikasi: "SDM yang sehat dan terdidik menjadi motor penggerak inovasi bangsa.", refleksi: "Belajar hari ini adalah kontribusi langsung pada pembangunan masa depan."} },
+      { id: "q24", grade: 8, topic: "Pembangunan Perekonomian Indonesia", level: "Merefleksi",
+        q: "Tindakan sederhana siswa yang dapat membantu menggerakkan perekonomian lokal adalah ...",
+        options: ["Membeli dan mempromosikan produk UMKM berkualitas di sekitar tempat tinggal", "Hanya mau memakai barang impor yang sangat mahal", "Meremehkan hasil kerajinan warga daerah sendiri", "Membiasakan boros untuk barang yang tidak dibutuhkan"], answer: 0,
+        explain: {ahami: "UMKM menyerap banyak tenaga kerja di tingkat lokal.", aplikasi: "Mendukung produk lokal membantu usaha kecil terus berkembang.", refleksi: "Rasa cinta tanah air bisa dimulai dari pilihan belanja sehari-hari."} },
+
+      // -------- KELAS 9 (12 SOAL) --------
+      { id: "q25", grade: 9, topic: "Manusia dan Perubahan", level: "Memahami",
+        q: "Perubahan sosial budaya yang berlangsung sangat lambat dalam jangka waktu lama disebut ...",
+        options: ["Evolusi", "Revolusi", "Globalisasi", "Westernisasi"], answer: 0,
+        explain: {ahami: "Evolusi terjadi secara bertahap seiring penyesuaian masyarakat.", aplikasi: "Perubahan mata pencaharian masyarakat berburu menjadi bercocok tanam memakan waktu lama.", refleksi: "Setiap perubahan memiliki ritme dan dampaknya masing-masing."} },
+      { id: "q26", grade: 9, topic: "Manusia dan Perubahan", level: "Mengaplikasi",
+        q: "Saat menemukan berita sensasional di media sosial yang belum jelas sumbernya, langkah paling kritis yang harus dilakukan siswa adalah ...",
+        options: ["Memeriksa kebenaran berita melalui sumber resmi sebelum membagikan", "Langsung menyebarkannya ke semua grup kelas", "Menulis komentar marah tanpa membaca isi berita", "Mempercayai semua pesan berantai yang masuk"], answer: 0,
+        explain: {ahami: "Globalisasi informasi menuntut kemampuan literasi digital dan cek fakta.", aplikasi: "Verifikasi sumber melindungi kita dari jebakan hoaks.", refleksi: "Berpikir sebelum berbagi adalah ciri warga digital yang cerdas."} },
+      { id: "q27", grade: 9, topic: "Manusia dan Perubahan", level: "Merefleksi",
+        q: "Bagaimana cara terbaik agar generasi muda tetap mencintai budaya lokal di tengah arus globalisasi?",
+        options: ["Mempelajari dan mengenalkan budaya lokal secara kreatif lewat media digital", "Menolak semua perkembangan teknologi modern", "Menghapus pelajaran seni budaya di sekolah", "Malu menggunakan pakaian adat daerah"], answer: 0,
+        explain: {ahami: "Globalisasi dapat dimanfaatkan sebagai panggung promosi budaya lokal.", aplikasi: "Membuat konten video pendek tentang kuliner atau tarian daerah menarik minat banyak orang.", refleksi: "Teknologi dan tradisi dapat berjalan beriringan dengan harmonis."} },
+      { id: "q28", grade: 9, topic: "Perkembangan Ekonomi Digital", level: "Memahami",
+        q: "Sistem tukar-menukar barang secara langsung sebelum ditemukannya uang disebut ...",
+        options: ["Barter", "Kredit", "E-commerce", "Transfer bank"], answer: 0,
+        explain: {ahami: "Barter memerlukan kesesuaian kebutuhan dua belah pihak (double coincidence of wants).", aplikasi: "Uang hadir untuk memudahkan transaksi dan menjadi alat ukur nilai.", refleksi: "Inovasi ekonomi berkembang agar kehidupan manusia makin praktis."} },
+      { id: "q29", grade: 9, topic: "Perkembangan Ekonomi Digital", level: "Mengaplikasi",
+        q: "Seorang pelaku penipuan menelepon dan meminta kode OTP akun dompet digital dengan dalih undian berhadiah. Tindakan tepat adalah ...",
+        options: ["Menolak memberikan kode OTP dan segera mengakhiri panggilan", "Memberikan kode OTP agar hadiah cepat cair", "Membagikan PIN kartu keluarga juga", "Mengirimkan foto kartu pelajar"], answer: 0,
+        explain: {ahami: "OTP (One-Time Password) adalah kunci rahasia keamanan transaksi digital.", aplikasi: "Tidak ada lembaga resmi yang pernah meminta OTP nasabah.", refleksi: "Kewaspadaan digital menjaga keamanan finansial kita dan keluarga."} },
+      { id: "q30", grade: 9, topic: "Perkembangan Ekonomi Digital", level: "Merefleksi",
+        q: "Kemudahan belanja online sering memicu perilaku konsumtif karena promo diskon. Bagaimana cara mengendalikannya?",
+        options: ["Membuat daftar kebutuhan prioritas dan menunda pembelian impulsif", "Membeli semua barang yang sedang diskon meskipun tidak perlu", "Menghabiskan seluruh tabungan setiap akhir pekan", "Tidak pernah mencatat pengeluaran"], answer: 0,
+        explain: {ahami: "Ekonomi digital memudahkan transaksi, namun kontrol diri tetap utama.", aplikasi: "Menunggu 24 jam sebelum membeli barang non-esensial membantu berpikir jernih.", refleksi: "Bijak berbelanja membuat kondisi keuangan selalu tenang."} },
+      { id: "q31", grade: 9, topic: "Tantangan Pembangunan Indonesia", level: "Memahami",
+        q: "Tiga indikator utama penyusun Indeks Pembangunan Manusia (IPM) adalah ...",
+        options: ["Kesehatan, pendidikan, dan standar hidup layak", "Jumlah kendaraan, gedung tinggi, dan mall", "Luas wilayah, jumlah pulau, dan curah hujan", "Banyaknya hiburan malam dan wisata"], answer: 0,
+        explain: {ahami: "IPM mengukur kualitas pembangunan manusia secara utuh.", aplikasi: "Angka harapan hidup, lama sekolah, dan pendapatan menjadi tolok ukur penting.", refleksi: "Pembangunan berhasil bila warganya sehat, cerdas, dan sejahtera."} },
+      { id: "q32", grade: 9, topic: "Tantangan Pembangunan Indonesia", level: "Mengaplikasi",
+        q: "Indonesia diprediksi mengalami bonus demografi. Strategi utama agar hal ini menjadi kekuatan bangsa adalah ...",
+        options: ["Meningkatkan kualitas pendidikan, keterampilan digital, dan kesehatan generasi muda", "Membiarkan angka putus sekolah terus meningkat", "Mengurangi akses pelatihan kerja bagi pemuda", "Menghindari perkembangan ilmu pengetahuan"], answer: 0,
+        explain: {ahami: "Bonus demografi berarti dominasi penduduk usia produktif (15–64 tahun).", aplikasi: "Pemuda terampil akan menciptakan inovasi dan lapangan kerja baru.", refleksi: "Semangat belajar hari ini mempersiapkan Indonesia yang tangguh."} },
+      { id: "q33", grade: 9, topic: "Tantangan Pembangunan Indonesia", level: "Merefleksi",
+        q: "Mengapa pemerataan fasilitas pendidikan dan internet hingga daerah 3T (Terdepan, Terluar, Tertinggal) sangat penting?",
+        options: ["Agar seluruh anak Indonesia memiliki kesempatan belajar dan berkembang yang setara", "Supaya hanya siswa kota besar yang bisa maju", "Agar budaya daerah menjadi hilang", "Karena belajar tidak membutuhkan fasilitas"], answer: 0,
+        explain: {ahami: "Pemerataan pembangunan mencegah kesenjangan antarwilayah.", aplikasi: "Akses internet pendidikan membuka peluang belajar mandiri di seluruh pelosok.", refleksi: "Keadilan sosial terwujud saat setiap anak punya peluang yang sama."} },
+      { id: "q34", grade: 9, topic: "Kerja Sama Dunia", level: "Memahami",
+        q: "Kerja sama yang dilakukan antara dua negara saja (misalnya Indonesia dengan Jepang) disebut kerja sama ...",
+        options: ["Bilateral", "Regional", "Multilateral", "Individual"], answer: 0,
+        explain: {ahami: "Bi berarti dua; kerja sama bilateral melibatkan dua negara.", aplikasi: "Contohnya kerja sama beasiswa dan perdagangan antara Indonesia dan Jepang.", refleksi: "Hubungan baik antarnegara membuka peluang saling belajar."} },
+      { id: "q35", grade: 9, topic: "Kerja Sama Dunia", level: "Mengaplikasi",
+        q: "ASEAN merupakan contoh kerja sama regional di kawasan Asia Tenggara yang bertujuan untuk ...",
+        options: ["Memperkuat pertumbuhan ekonomi, stabilitas perdamaian, dan kemajuan sosial budaya kawasan", "Menimbulkan persaingan militer antarnegara tetangga", "Menutup jalur perdagangan laut di Asia Tenggara", "Menghapus identitas masing-masing negara anggota"], answer: 0,
+        explain: {ahami: "ASEAN menyatukan negara-negara serumpun di Asia Tenggara.", aplikasi: "Pertukaran pelajar dan bantuan bencana antaranggota adalah bukti nyatanya.", refleksi: "Bertetangga baik dalam skala dunia sama pentingnya seperti di lingkungan rumah."} },
+      { id: "q36", grade: 9, topic: "Kerja Sama Dunia", level: "Merefleksi",
+        q: "Mengapa isu perubahan iklim global memerlukan kerja sama multilateral melalui PBB dan tujuan SDGs?",
+        options: ["Karena dampak perubahan iklim dirasakan seluruh negara sehingga butuh aksi kolektif dunia", "Karena hanya satu negara saja yang tinggal di bumi", "Karena sampah plastik hanya ada di satu benua", "Karena suhu bumi tidak pernah berubah"], answer: 0,
+        explain: {ahami: "Atmosfer dan samudra saling terhubung tanpa batas politik negara.", aplikasi: "Kesepakatan internasional mendorong pengurangan emisi karbon secara bersama.", refleksi: "Aksi peduli lingkungan dari kita ikut mendukung tujuan global SDGs."} }
+    ];
+
+    // ---------------------------------------------------------
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // ---------------------------------------------------------
+    const STORAGE_KEY = "social_station_progress_v1";
+
+    let appState = {
+      studentName: "Sahabat IPS",
+      completedChapters: [], // array of chapter IDs
+      wrongQuestionIds: [],  // array of question IDs to retry
+      quizHistory: []        // array of { date, mode, grade, total, correct, score }
+    };
+
+    let currentMateriGrade = 7;
+    let currentMateriTopicId = "k7-b1";
+
+    // Quiz Session State
+    let selectedQuizCount = 10;
+    let activeQuizQuestions = [];
+    let activeQuizAnswers = {}; // index -> chosenOptionIndex
+    let activeQuizCurrentIndex = 0;
+    let activeQuizIsRetryMode = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Gagal membaca localStorage:", e);
+      }
+      updateStudentNameUI();
+      updateHomeProgressUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn("Gagal menyimpan localStorage:", e);
+      }
+      updateHomeProgressUI();
+      updateWrongButtons();
+    }
+
+    function showToast(msg, icon = "✅") {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastText").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 2800);
+    }
+
+    // ---------------------------------------------------------
+    // 4. NAVIGATION & PROFILE
+    // ---------------------------------------------------------
+    function navigateTo(sectionId) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+      const target = document.getElementById(`section-${sectionId}`);
+      if (target) {
+        target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.nav === sectionId) btn.classList.add("active");
+        else btn.classList.remove("active");
+      });
+
+      if (sectionId === "materi") renderMateriSection();
+      if (sectionId === "progres") renderProgressDashboard();
+      if (sectionId === "kuis") updateWrongButtons();
+    }
+
+    function openGradeFromHome(grade) {
+      currentMateriGrade = grade;
+      const firstTopic = MATERI_DATA.find(m => m.grade === grade);
+      if (firstTopic) currentMateriTopicId = firstTopic.id;
+      navigateTo("materi");
+    }
+
+    function updateStudentNameUI() {
+      const name = appState.studentName || "Sahabat IPS";
+      const initial = name.trim().charAt(0).toUpperCase() || "S";
+      document.getElementById("headerStudentName").textContent = name;
+      document.getElementById("heroStudentName").textContent = name;
+      document.getElementById("headerAvatar").textContent = initial;
+    }
+
+    function openProfileModal() {
+      document.getElementById("inputStudentName").value = appState.studentName || "";
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function saveStudentName() {
+      const val = document.getElementById("inputStudentName").value.trim();
+      appState.studentName = val || "Sahabat IPS";
+      saveState();
+      updateStudentNameUI();
+      closeProfileModal();
+      showToast(`Halo, ${appState.studentName}! Selamat belajar.`);
+    }
+
+    // ---------------------------------------------------------
+    // 5. MATERI SECTION RENDERING
+    // ---------------------------------------------------------
+    function selectMateriGrade(grade) {
+      currentMateriGrade = grade;
+      const firstTopic = MATERI_DATA.find(m => m.grade === grade);
+      if (firstTopic) currentMateriTopicId = firstTopic.id;
+      renderMateriSection();
+    }
+
+    function selectMateriTopic(topicId) {
+      currentMateriTopicId = topicId;
+      renderMateriSection();
+    }
+
+    function toggleChapterComplete(chapterId) {
+      const idx = appState.completedChapters.indexOf(chapterId);
+      if (idx === -1) {
+        appState.completedChapters.push(chapterId);
+        showToast("Hebat! Bab ini ditandai selesai.", "🎉");
+      } else {
+        appState.completedChapters.splice(idx, 1);
+        showToast("Tanda selesai dibatalkan.", "ℹ️");
+      }
+      saveState();
+      renderMateriSection();
+    }
+
+    function renderMateriSection() {
+      // Update grade tabs styling
+      [7, 8, 9].forEach(g => {
+        const btn = document.getElementById(`tabGrade${g}`);
+        if (g === currentMateriGrade) {
+          btn.className = "grade-tab px-4 py-2 rounded-xl text-sm font-bold transition bg-white text-sky-700 shadow-sm";
+        } else {
+          btn.className = "grade-tab px-4 py-2 rounded-xl text-sm font-bold transition text-slate-600 hover:text-sky-700";
+        }
+      });
+
+      const topics = MATERI_DATA.filter(m => m.grade === currentMateriGrade);
+      const listEl = document.getElementById("materiTopicList");
+      listEl.innerHTML = topics.map(t => {
+        const isActive = t.id === currentMateriTopicId;
+        const isDone = appState.completedChapters.includes(t.id);
+        return `
+          <button onclick="selectMateriTopic('${t.id}')" class="w-full text-left p-4 rounded-2xl border transition flex items-start gap-3 ${isActive ? 'bg-gradient-to-r from-sky-600 to-teal-600 text-white border-transparent shadow-lg shadow-sky-200' : 'bg-white text-slate-800 border-slate-200 hover:border-sky-300'}">
+            <span class="text-2xl shrink-0">${t.icon}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-sm truncate">${t.title}</span>
+                ${isDone ? `<span class="text-xs px-2 py-0.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-emerald-100 text-emerald-700'} font-bold">✓</span>` : ''}
+              </div>
+              <div class="text-xs mt-0.5 ${isActive ? 'text-sky-100' : 'text-slate-500'} truncate">${t.subtitle}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const active = MATERI_DATA.find(m => m.id === currentMateriTopicId) || topics[0];
+      const isCompleted = appState.completedChapters.includes(active.id);
+      const detailEl = document.getElementById("materiDetailContainer");
+
+      detailEl.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <!-- Header Topic -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
+            <div class="flex items-start gap-4">
+              <div class="icon-3d w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-sky-400 to-teal-500 text-3xl shrink-0 shadow-md">${active.icon}</div>
+              <div>
+                <div class="text-xs font-bold text-sky-600 uppercase tracking-wider">IPS Kelas ${active.grade} • Kurikulum Merdeka</div>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-0.5">${active.title}</h3>
+                <p class="text-sm text-slate-500">${active.subtitle}</p>
+              </div>
+            </div>
+            <button onclick="toggleChapterComplete('${active.id}')" class="shrink-0 px-4 py-2.5 rounded-2xl text-sm font-bold transition flex items-center gap-2 ${isCompleted ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm'}">
+              ${isCompleted ? '✓ Selesai Dibaca' : 'Tandai Selesai'}
+            </button>
+          </div>
+
+          <!-- 3 Prinsip: Berkesadaran & Bermakna -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-sky-50 border border-sky-100 rounded-2xl p-4">
+              <div class="text-xs font-bold text-sky-700 uppercase mb-1">🎯 Tujuan Belajar (Berkesadaran)</div>
+              <p class="text-sm text-slate-700 leading-relaxed">${active.berkesadaran}</p>
+            </div>
+            <div class="bg-teal-50 border border-teal-100 rounded-2xl p-4">
+              <div class="text-xs font-bold text-teal-700 uppercase mb-1">🌱 Kaitan Kehidupan Nyata (Bermakna)</div>
+              <p class="text-sm text-slate-700 leading-relaxed">${active.bermakna}</p>
+            </div>
+          </div>
+
+          <!-- Ringkasan Materi -->
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-lg text-slate-900">Ringkasan Materi Mandiri</h4>
+            <ul class="space-y-2.5">
+              ${active.summary.map(point => `
+                <li class="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                  <span class="text-sky-500 font-bold mt-0.5">•</span>
+                  <div>${point}</div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <!-- Contoh Soal Bertahap (Memahami -> Mengaplikasi -> Merefleksi) -->
+          <div class="bg-gradient-to-br from-indigo-50 to-sky-50 border border-indigo-100 rounded-3xl p-5 space-y-4">
+            <div class="font-display font-bold text-base sm:text-lg text-indigo-900">📝 Contoh Soal Kontekstual & Pembahasan Bertahap</div>
+            <p class="text-sm font-semibold text-slate-800 bg-white/80 p-3.5 rounded-2xl border border-white">${active.example.question}</p>
+            <div class="grid sm:grid-cols-3 gap-3 text-sm">
+              <div class="bg-white rounded-2xl p-3.5 border border-sky-100">
+                <div class="text-xs font-bold text-sky-600 uppercase mb-1">1. Memahami</div>
+                <p class="text-slate-600">${active.example.memahami}</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-teal-100">
+                <div class="text-xs font-bold text-teal-600 uppercase mb-1">2. Mengaplikasi</div>
+                <p class="text-slate-600">${active.example.mengaplikasi}</p>
+              </div>
+              <div class="bg-white rounded-2xl p-3.5 border border-orange-100">
+                <div class="text-xs font-bold text-orange-600 uppercase mb-1">3. Merefleksi</div>
+                <p class="text-slate-600">${active.example.merefleksi}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Proses Holistik -->
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-lg text-slate-900">✨ Aktivitas 4 Proses Holistik (Menggembirakan)</h4>
+            <div class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-100"><strong>🧠 Olah Pikir:</strong> ${active.holistik.pikir}</div>
+              <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100"><strong>❤️ Olah Hati:</strong> ${active.holistik.hati}</div>
+              <div class="p-3.5 rounded-2xl bg-purple-50 border border-purple-100"><strong>🎨 Olah Rasa:</strong> ${active.holistik.rasa}</div>
+              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100"><strong>🏃 Olah Raga:</strong> ${active.holistik.raga}</div>
+            </div>
+          </div>
+
+          <!-- Kemitraan Pembelajaran -->
+          <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-sm text-orange-900">
+            <strong>🤝 Kemitraan Pembelajaran:</strong> ${active.kemitraan}
+          </div>
+
+          <!-- Sumber Belajar Mendalam -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <h4 class="font-display font-bold text-base text-slate-900">🔗 Sumber Belajar Mendalam</h4>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="${active.resources.ebook}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold transition">📖 E-Book SIBI Kemendikdasmen</a>
+              <a href="${active.resources.youtube}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">▶️ Video YouTube Edukasi</a>
+              <a href="${active.resources.journal}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold transition">📄 Jurnal & Artikel Ilmiah</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 6. QUIZ ENGINE (FISHER-YATES SHUFFLE & AUTO GRADING)
+    // ---------------------------------------------------------
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function selectQuizCount(count) {
+      selectedQuizCount = count;
+      document.querySelectorAll(".quiz-count-btn").forEach(btn => {
+        if (Number(btn.dataset.count) === count) {
+          btn.className = "quiz-count-btn px-4 py-3 rounded-2xl border-2 border-sky-500 bg-sky-50 text-sky-700 font-bold text-sm transition";
+        } else {
+          btn.className = "quiz-count-btn px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-600 font-bold text-sm hover:border-sky-300 transition";
+        }
+      });
+    }
+
+    function updateWrongButtons() {
+      const count = appState.wrongQuestionIds.length;
+      const btnSetup = document.getElementById("btnRetryWrongSetup");
+      const btnResult = document.getElementById("btnRetryWrongResult");
+      document.getElementById("wrongCountSetup").textContent = count;
+      if (count > 0) {
+        btnSetup.classList.remove("hidden");
+        if (btnResult) btnResult.classList.remove("hidden");
+      } else {
+        btnSetup.classList.add("hidden");
+        if (btnResult) btnResult.classList.add("hidden");
+      }
+    }
+
+    function startQuiz(isRetryWrong = false) {
+      activeQuizIsRetryMode = isRetryWrong;
+      let pool = [];
+
+      if (isRetryWrong) {
+        pool = QUESTION_BANK.filter(q => appState.wrongQuestionIds.includes(q.id));
+        if (pool.length === 0) {
+          showToast("Tidak ada soal salah yang perlu diulang!", "🎉");
+          return;
+        }
+      } else {
+        const gradeVal = document.getElementById("quizGradeFilter").value;
+        pool = gradeVal === "all" ? [...QUESTION_BANK] : QUESTION_BANK.filter(q => q.grade === Number(gradeVal));
+      }
+
+      // Shuffle questions
+      const shuffledPool = fisherYatesShuffle(pool);
+      const countToTake = isRetryWrong ? shuffledPool.length : Math.min(selectedQuizCount, shuffledPool.length);
+      const picked = shuffledPool.slice(0, countToTake);
+
+      // Shuffle options for each question
+      activeQuizQuestions = picked.map(q => {
+        const mappedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        const shuffledOptions = fisherYatesShuffle(mappedOptions);
+        return {
+          ...q,
+          shuffledOptions,
+          correctShuffledIndex: shuffledOptions.findIndex(o => o.isCorrect)
+        };
+      });
+
+      activeQuizAnswers = {};
+      activeQuizCurrentIndex = 0;
+
+      document.getElementById("quizSetupView").classList.add("hidden");
+      document.getElementById("quizResultView").classList.add("hidden");
+      document.getElementById("quizActiveView").classList.remove("hidden");
+
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const total = activeQuizQuestions.length;
+      const idx = activeQuizCurrentIndex;
+      const q = activeQuizQuestions[idx];
+
+      document.getElementById("quizMetaBadge").textContent = `Kelas ${q.grade}`;
+      document.getElementById("quizLevelBadge").textContent = q.level;
+      document.getElementById("quizTopicLabel").textContent = `Topik: ${q.topic}`;
+      document.getElementById("quizCurrentNum").textContent = idx + 1;
+      document.getElementById("quizTotalNum").textContent = total;
+      document.getElementById("quizProgressBar").style.width = `${((idx + 1) / total) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = q.q;
+
+      const letters = ["A", "B", "C", "D"];
+      const chosen = activeQuizAnswers[idx];
+
+      document.getElementById("quizOptionsContainer").innerHTML = q.shuffledOptions.map((opt, optIdx) => {
+        const isSelected = chosen === optIdx;
+        return `
+          <button onclick="selectOption(${optIdx})" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3 ${isSelected ? 'border-sky-600 bg-sky-50 text-sky-900 shadow-sm' : 'border-slate-200 bg-white hover:border-sky-300 text-slate-700'}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 ${isSelected ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600'}">${letters[optIdx]}</span>
+            <span class="text-sm sm:text-base font-medium leading-snug">${opt.text}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btnPrevQ").disabled = idx === 0;
+      document.getElementById("btnPrevQ").classList.toggle("opacity-40", idx === 0);
+
+      if (idx === total - 1) {
+        document.getElementById("btnNextQ").classList.add("hidden");
+        document.getElementById("btnFinishQ").classList.remove("hidden");
+      } else {
+        document.getElementById("btnNextQ").classList.remove("hidden");
+        document.getElementById("btnFinishQ").classList.add("hidden");
+      }
+    }
+
+    function selectOption(optIdx) {
+      activeQuizAnswers[activeQuizCurrentIndex] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeQuizCurrentIndex > 0) {
+        activeQuizCurrentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (activeQuizCurrentIndex < activeQuizQuestions.length - 1) {
+        activeQuizCurrentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function finishQuiz() {
+      let correctCount = 0;
+      const newWrongSet = new Set(appState.wrongQuestionIds);
+      const letters = ["A", "B", "C", "D"];
+
+      const reviewHtml = activeQuizQuestions.map((q, idx) => {
+        const chosen = activeQuizAnswers[idx];
+        const isCorrect = chosen === q.correctShuffledIndex;
+        if (isCorrect) {
+          correctCount++;
+          newWrongSet.delete(q.id);
+        } else {
+          newWrongSet.add(q.id);
+        }
+
+        const chosenText = chosen !== undefined ? `${letters[chosen]}. ${q.shuffledOptions[chosen].text}` : "Belum dijawab";
+        const correctText = `${letters[q.correctShuffledIndex]}. ${q.shuffledOptions[q.correctShuffledIndex].text}`;
+
+        return `
+          <div class="bg-white rounded-3xl p-5 border-2 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isCorrect ? '✓ Benar' : '✗ Perlu Diulang'}</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Kelas ${q.grade} • ${q.level}</span>
+              </div>
+              <span class="text-xs font-semibold text-slate-400">No. ${idx + 1}</span>
+            </div>
+            <div class="font-display font-bold text-slate-900">${q.q}</div>
+            <div class="text-sm space-y-1 bg-slate-50 p-3 rounded-2xl">
+              <div><strong>Jawabanmu:</strong> <span class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'} font-semibold">${chosenText}</span></div>
+              ${!isCorrect ? `<div><strong>Jawaban Benar:</strong> <span class="text-emerald-700 font-semibold">${correctText}</span></div>` : ''}
+            </div>
+            <div class="grid sm:grid-cols-3 gap-2 text-xs pt-1">
+              <div class="p-2.5 rounded-xl bg-sky-50 text-sky-900"><strong>Memahami:</strong> ${q.explain.ahami}</div>
+              <div class="p-2.5 rounded-xl bg-teal-50 text-teal-900"><strong>Mengaplikasi:</strong> ${q.explain.aplikasi}</div>
+              <div class="p-2.5 rounded-xl bg-orange-50 text-orange-900"><strong>Merefleksi:</strong> ${q.explain.refleksi}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const total = activeQuizQuestions.length;
+      const wrongCount = total - correctCount;
+      const score = Math.round((correctCount / total) * 100);
+
+      appState.wrongQuestionIds = Array.from(newWrongSet);
+      appState.quizHistory.unshift({
+        date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }),
+        mode: activeQuizIsRetryMode ? "Ulang Soal Salah" : "Evaluasi Reguler",
+        grade: activeQuizIsRetryMode ? "Campuran" : document.getElementById("quizGradeFilter").value,
+        total,
+        correct: correctCount,
+        score
+      });
+      if (appState.quizHistory.length > 20) appState.quizHistory.pop();
+      saveState();
+
+      // Display Result
+      document.getElementById("quizActiveView").classList.add("hidden");
+      document.getElementById("quizResultView").classList.remove("hidden");
+
+      document.getElementById("resultScore").textContent = score;
+      document.getElementById("resultCorrect").textContent = correctCount;
+      document.getElementById("resultWrong").textContent = wrongCount;
+
+      const emoji = score >= 85 ? "🏆" : score >= 70 ? "🎉" : "💪";
+      const title = score >= 85 ? "Luar Biasa, Sangat Paham!" : score >= 70 ? "Bagus Sekali, Terus Pertahankan!" : "Semangat! Belajar dari Kesalahan Itu Hebat!";
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("quizReviewList").innerHTML = reviewHtml;
+
+      updateWrongButtons();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById("quizResultView").classList.add("hidden");
+      document.getElementById("quizActiveView").classList.add("hidden");
+      document.getElementById("quizSetupView").classList.remove("hidden");
+      updateWrongButtons();
+    }
+
+    // ---------------------------------------------------------
+    // 7. PROGRESS DASHBOARD & HOME STATS
+    // ---------------------------------------------------------
+    function updateHomeProgressUI() {
+      [7, 8, 9].forEach(g => {
+        const total = MATERI_DATA.filter(m => m.grade === g).length;
+        const done = MATERI_DATA.filter(m => m.grade === g && appState.completedChapters.includes(m.id)).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const badge = document.getElementById(`homeProgressBadge${g}`);
+        const bar = document.getElementById(`homeProgressBar${g}`);
+        if (badge) badge.textContent = `${done}/${total} Bab`;
+        if (bar) bar.style.width = `${pct}%`;
+      });
+    }
+
+    function renderProgressDashboard() {
+      document.getElementById("statCompletedChapters").textContent = appState.completedChapters.length;
+      document.getElementById("statQuizSessions").textContent = appState.quizHistory.length;
+      document.getElementById("statWrongPool").textContent = appState.wrongQuestionIds.length;
+
+      if (appState.quizHistory.length > 0) {
+        const avg = Math.round(appState.quizHistory.reduce((acc, h) => acc + h.score, 0) / appState.quizHistory.length);
+        document.getElementById("statAvgScore").textContent = avg;
+      } else {
+        document.getElementById("statAvgScore").textContent = "-";
+      }
+
+      // Progress bars per grade
+      const colors = { 7: "from-sky-500 to-indigo-500", 8: "from-teal-500 to-emerald-500", 9: "from-orange-500 to-rose-500" };
+      document.getElementById("gradeProgressBars").innerHTML = [7, 8, 9].map(g => {
+        const total = MATERI_DATA.filter(m => m.grade === g).length;
+        const done = MATERI_DATA.filter(m => m.grade === g && appState.completedChapters.includes(m.id)).length;
+        const pct = Math.round((done / total) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold text-slate-700">
+              <span>IPS Kelas ${g}</span>
+              <span>${done}/${total} Bab (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+              <div class="bg-gradient-to-r ${colors[g]} h-3 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // History table
+      const histContainer = document.getElementById("quizHistoryContainer");
+      if (appState.quizHistory.length === 0) {
+        histContainer.innerHTML = `<div class="text-sm text-slate-500 py-6 text-center bg-slate-50 rounded-2xl">Belum ada riwayat evaluasi kuis. Yuk coba mulai satu sesi kuis!</div>`;
+      } else {
+        histContainer.innerHTML = `
+          <table class="w-full text-sm text-left">
+            <thead>
+              <tr class="text-xs uppercase text-slate-500 border-b border-slate-200">
+                <th class="py-3 px-2">Tanggal</th>
+                <th class="py-3 px-2">Mode</th>
+                <th class="py-3 px-2">Jenjang</th>
+                <th class="py-3 px-2 text-center">Benar/Total</th>
+                <th class="py-3 px-2 text-right">Nilai</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${appState.quizHistory.map(h => `
+                <tr>
+                  <td class="py-3 px-2 font-medium text-slate-700">${h.date}</td>
+                  <td class="py-3 px-2 text-slate-600">${h.mode}</td>
+                  <td class="py-3 px-2 text-slate-600">${h.grade === 'all' ? 'Semua' : (h.grade === 'Campuran' ? 'Campuran' : 'Kelas ' + h.grade)}</td>
+                  <td class="py-3 px-2 text-center font-semibold text-slate-700">${h.correct}/${h.total}</td>
+                  <td class="py-3 px-2 text-right font-extrabold ${h.score >= 75 ? 'text-emerald-600' : 'text-orange-600'}">${h.score}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    function confirmResetProgress() {
+      document.getElementById("resetConfirmModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetConfirmModal").classList.add("hidden");
+    }
+
+    function executeResetProgress() {
+      appState.completedChapters = [];
+      appState.wrongQuestionIds = [];
+      appState.quizHistory = [];
+      saveState();
+      closeResetModal();
+      renderProgressDashboard();
+      showToast("Semua progres belajar telah direset.", "🗑️");
+    }
+
+    // ---------------------------------------------------------
+    // 8. 3D TILT EFFECT ON CARDS
+    // ---------------------------------------------------------
+    document.addEventListener("mousemove", e => {
+      document.querySelectorAll(".tilt-card").forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x >= 0 && y >= 0 && x <= rect.width && y <= rect.height) {
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+          card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+        } else {
+          card.style.transform = "";
+        }
+      });
+    });
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateWrongButtons();
+    });
+  </script>
 </body>
 </html>
