@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Station: Belajar IPS SMP</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f4;--card:#fff;--ink:#102a33;--line:#c5d3d7;--sign:#ffd23f;--c:#0b7a53}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Overpass,system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:18px 16px 0;border-bottom:8px solid var(--sign)}
+.w{max-width:760px;margin:auto}
+h1{margin:0;font-size:clamp(2rem,8vw,3.2rem);font-weight:900;line-height:1.1}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px}
+button:focus-visible,summary:focus-visible{outline:3px solid #e8590c}
+button:disabled{opacity:.4;cursor:default}
+nav button{border:0;background:none;color:#fff;border-radius:8px 8px 0 0}
+nav button[aria-pressed=true]{background:var(--sign);color:var(--ink);font-weight:700}
+.p[aria-pressed=true],.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{padding:20px 16px 48px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.route{border-left:8px solid var(--c);margin-left:10px}
+.stop{position:relative;margin:0 0 14px 22px}
+.stop:before{content:"";position:absolute;left:-36px;top:14px;width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--sign)}
+.ok{border-left:8px solid #0b7a53}.no{border-left:8px solid #c92a2a}
+.big{font-size:4rem;font-weight:900;margin:0}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Social Station</h1><div>Stasiun belajar IPS untuk kelas 7, 8, dan 9</div><nav id="nav"></nav></div></header>
+<main class="w" id="app"></main>
+<script>
+// ===== DATA: materi (t), contoh (c), soal (q: [soal, jawaban benar, pengecoh x3, pembahasan]) =====
+const D={
+7:{t:[
+["Kehidupan Sosial dan Kondisi Lingkungan",["Letak astronomis Indonesia: 6° LU–11° LS dan 95°–141° BT. Garis bujur menyebabkan tiga zona waktu: WIB, WITA, WIT.","Letak geografis: di antara Benua Asia dan Australia serta Samudra Hindia dan Pasifik, sehingga strategis untuk perdagangan.","Sosialisasi adalah proses belajar nilai dan norma. Sosialisasi primer terjadi di keluarga, sekunder di sekolah dan masyarakat.","Perubahan iklim dipicu gas rumah kaca. Indonesia juga rawan gempa, tsunami, dan letusan gunung karena berada di pertemuan lempeng."]],
+["Keberagaman Lingkungan Sekitar",["Interaksi sosial memerlukan kontak sosial dan komunikasi.","Interaksi asosiatif mempersatukan (kerja sama, akomodasi, asimilasi). Disosiatif merenggangkan (persaingan, kontravensi, konflik).","Keragaman suku, agama, budaya, dan mata pencaharian dipengaruhi alam serta sejarah.","Sikap yang dibutuhkan: toleransi, saling menghargai, dan gotong royong."]],
+["Potensi Ekonomi Lingkungan",["Kelangkaan: kebutuhan tidak terbatas, sedangkan alat pemuasnya terbatas.","Kebutuhan primer (pangan, sandang, papan), sekunder, dan tersier.","Kegiatan ekonomi: produksi (membuat), distribusi (menyalurkan), konsumsi (memakai).","Hukum permintaan: jika harga naik, jumlah yang diminta cenderung turun, dengan faktor lain tetap."]],
+["Pemberdayaan Masyarakat",["Pemberdayaan adalah upaya membuat masyarakat mampu dan mandiri.","Keragaman sosial budaya dapat menjadi modal pembangunan.","Komunitas membantu warga berbagi keterampilan dan memecahkan masalah bersama.","Contoh: koperasi, bank sampah, desa wisata, dan pelatihan UMKM."]]],
+c:[
+["Di Jakarta pukul 10.00 WIB. Pukul berapa di Makassar?",["Kenali zona: Jakarta WIB, Makassar WITA.","WITA lebih cepat 1 jam daripada WIB.","10.00 + 1 jam = 11.00 WITA."]],
+["Uang Ani cukup untuk membeli buku atau tiket bioskop. Ia memilih buku. Apa biaya peluangnya?",["Ada dua pilihan, tetapi hanya satu yang bisa diambil.","Biaya peluang adalah manfaat pilihan terbaik yang dikorbankan.","Jawaban: manfaat menonton bioskop."]]],
+q:[
+["Letak astronomis Indonesia adalah…","6° LU–11° LS dan 95°–141° BT","6° LS–11° LU dan 95°–141° BT","6° LU–11° LS dan 95°–141° BB","11° LU–6° LS dan 90°–140° BT","Indonesia dilalui khatulistiwa: lebih banyak di selatan (11° LS) dan seluruhnya di Bujur Timur."],
+["Secara geografis, Indonesia diapit oleh…","Benua Asia dan Australia","Benua Asia dan Afrika","Benua Australia dan Amerika","Benua Eropa dan Asia","Letak geografis dilihat dari posisi nyata di bumi: antara Asia–Australia dan Samudra Hindia–Pasifik."],
+["Pukul 07.00 WIB sama dengan pukul … di Jayapura.","09.00 WIT","08.00 WIT","05.00 WIT","10.00 WIT","WIT lebih cepat 2 jam dari WIB, jadi 07.00 + 2 = 09.00."],
+["Agen sosialisasi primer bagi anak adalah…","Keluarga","Sekolah","Media massa","Teman kerja","Keluarga adalah lingkungan pertama tempat anak belajar nilai dan norma."],
+["Contoh interaksi sosial asosiatif adalah…","Warga kerja bakti membersihkan selokan","Dua pelajar berkelahi","Dua toko perang harga","Warga memboikot acara","Asosiatif mempersatukan. Kerja bakti adalah bentuk kerja sama."],
+["Kelangkaan terjadi karena…","Kebutuhan tak terbatas, sumber daya terbatas","Semua barang tersedia gratis","Kebutuhan manusia selalu tetap","Jumlah uang tidak pernah berubah","Inti masalah ekonomi adalah ketimpangan antara kebutuhan dan alat pemuasnya."],
+["Kegiatan berikut yang termasuk distribusi adalah…","Agen mengirim beras ke warung","Petani menanam padi","Keluarga memasak nasi","Penjahit membuat seragam","Distribusi menyalurkan barang dari produsen kepada konsumen."],
+["Jika harga cabai naik dan faktor lain tetap, jumlah cabai yang diminta cenderung…","Turun","Naik","Tetap","Menjadi tak terbatas","Menurut hukum permintaan, harga dan jumlah diminta bergerak berlawanan."],
+["Gas yang banyak berperan dalam pemanasan global adalah…","Karbon dioksida","Oksigen","Nitrogen","Argon","Karbon dioksida adalah gas rumah kaca yang menahan panas di atmosfer."],
+["Contoh pemberdayaan masyarakat adalah…","Pelatihan mengolah sampah menjadi produk jual","Membagi uang tanpa pendampingan","Melarang warga berusaha","Membuang sampah ke sungai","Pemberdayaan menambah kemampuan sehingga warga bisa mandiri."]]},
+8:{t:[
+["Kondisi Geografis dan Pelestarian SDA",["Angin muson barat (sekitar Oktober–April) membawa musim hujan; muson timur (April–Oktober) membawa musim kemarau.","Fauna Indonesia terbagi tiga: Asiatis, peralihan, dan Australis, dipisahkan garis Wallace dan Weber.","SDA dapat diperbarui (hutan, air) dan tidak dapat diperbarui (minyak bumi, batu bara).","Kepadatan penduduk = jumlah penduduk ÷ luas wilayah. Mobilitas desa ke kota disebut urbanisasi."]],
+["Kemajemukan Masyarakat Indonesia",["Masyarakat majemuk terdiri atas beragam suku, agama, ras, dan golongan.","Diferensiasi sosial membedakan secara horizontal (tidak bertingkat). Stratifikasi bersifat vertikal (bertingkat).","Konflik dapat dicegah dengan toleransi, musyawarah, dan keadilan.","Bhinneka Tunggal Ika: berbeda-beda tetapi tetap satu."]],
+["Nasionalisme dan Jati Diri Bangsa",["Bangsa Eropa datang mencari rempah-rempah. VOC berdiri 1602 dan dibubarkan 1799.","Tanam paksa (mulai 1830) digagas Van den Bosch dan sangat menyengsarakan rakyat.","Pergerakan nasional ditandai Budi Utomo (1908) dan Sumpah Pemuda (1928).","Jepang menduduki Indonesia 1942–1945. Proklamasi kemerdekaan 17 Agustus 1945."]],
+["Pembangunan Perekonomian Indonesia",["Pendapatan per kapita = pendapatan nasional ÷ jumlah penduduk.","Pelaku ekonomi: rumah tangga, perusahaan, pemerintah, dan masyarakat luar negeri.","Ekspor menjual barang ke luar negeri; impor membelinya dari luar negeri.","Ekonomi kreatif mengandalkan ide, misalnya kuliner, kriya, dan aplikasi."]]],
+c:[
+["Sebuah desa berpenduduk 3.600 jiwa dengan luas 12 km². Berapa kepadatannya?",["Diketahui: 3.600 jiwa dan 12 km².","Rumus: jumlah penduduk ÷ luas wilayah.","3.600 ÷ 12 = 300 jiwa/km²."]],
+["Pendapatan nasional suatu negara Rp900 triliun, penduduknya 30 juta jiwa. Berapa pendapatan per kapita?",["Rumus: pendapatan nasional ÷ jumlah penduduk.","900.000.000.000.000 ÷ 30.000.000.","Hasil: Rp30.000.000 per orang."]]],
+q:[
+["Musim hujan di Indonesia umumnya dipengaruhi…","Angin muson barat","Angin muson timur","Angin darat","Angin fohn","Muson barat melewati samudra dan membawa banyak uap air."],
+["Sumber daya alam yang tidak dapat diperbarui adalah…","Batu bara","Air","Hutan","Ikan","Batu bara terbentuk selama jutaan tahun sehingga bisa habis."],
+["Desa berpenduduk 5.000 jiwa, luasnya 25 km². Kepadatannya … jiwa/km².","200","20","125","500","5.000 ÷ 25 = 200 jiwa/km²."],
+["Perpindahan penduduk dari desa ke kota disebut…","Urbanisasi","Transmigrasi","Emigrasi","Remigrasi","Urbanisasi: desa ke kota. Transmigrasi: antarpulau/daerah atas program pemindahan."],
+["Perbedaan masyarakat secara horizontal disebut…","Diferensiasi sosial","Stratifikasi sosial","Mobilitas vertikal","Kelas sosial","Horizontal berarti setara, contohnya perbedaan suku dan agama."],
+["VOC dibubarkan pada tahun…","1799","1602","1830","1908","VOC berdiri 1602 dan dibubarkan 1799, antara lain karena korupsi dan utang."],
+["Tokoh yang menerapkan tanam paksa adalah…","Van den Bosch","Daendels","Raffles","J.P. Coen","Van den Bosch memulai tanam paksa pada 1830."],
+["Sumpah Pemuda diikrarkan pada…","28 Oktober 1928","20 Mei 1908","17 Agustus 1945","10 November 1945","Sumpah Pemuda lahir dari Kongres Pemuda II."],
+["Pendapatan per kapita diperoleh dari pendapatan nasional dibagi…","Jumlah penduduk","Luas wilayah","Jumlah perusahaan","Nilai ekspor","Per kapita artinya per orang."],
+["Kegiatan menjual barang ke luar negeri disebut…","Ekspor","Impor","Konsumsi","Subsidi","Ekspor mengirim barang keluar dan menghasilkan devisa."]]},
+9:{t:[
+["Manusia dan Perubahan",["Perubahan sosial adalah perubahan pada struktur, nilai, atau pola perilaku masyarakat.","Faktor internal: penemuan baru, perubahan jumlah penduduk, konflik. Eksternal: pengaruh budaya lain dan alam.","Modernisasi: peralihan dari cara tradisional ke cara modern.","Globalisasi: makin terhubungnya negara-negara di dunia melalui informasi, barang, dan manusia."]],
+["Perkembangan Ekonomi Digital",["Fungsi asli uang: alat tukar dan satuan hitung.","Bank Indonesia adalah bank sentral. OJK mengatur dan mengawasi jasa keuangan.","Ekonomi digital memakai internet untuk transaksi, misalnya lokapasar dan QRIS.","Keamanan: jangan bagikan PIN atau OTP, dan periksa tautan sebelum membuka."]],
+["Tantangan Pembangunan Indonesia",["Orde Lama menghadapi inflasi tinggi; Orde Baru menjalankan Repelita.","Reformasi 1998 memperluas demokrasi dan otonomi daerah.","Tantangan: kemiskinan, pengangguran, ketimpangan, dan kerusakan lingkungan.","Pembangunan berkelanjutan memenuhi kebutuhan kini tanpa merugikan generasi mendatang (17 tujuan SDGs)."]],
+["Kerja Sama Dunia",["Negara bekerja sama karena saling membutuhkan.","Bentuk: bilateral (2 negara), regional (sekawasan), multilateral (banyak negara).","ASEAN berdiri 8 Agustus 1967 di Bangkok.","Indonesia menjalankan politik luar negeri bebas aktif dan menjadi anggota PBB."]]],
+c:[
+["Seseorang mengaku petugas bank dan meminta kode OTP. Apa yang harus dilakukan?",["Ingat: OTP adalah kunci rahasia transaksi.","Petugas resmi tidak meminta OTP.","Tolak, jangan klik tautan, lalu laporkan ke layanan resmi bank."]],
+["Mengapa penggunaan traktor menggantikan bajak kerbau disebut modernisasi?",["Cara lama: tenaga hewan.","Cara baru: mesin yang lebih efisien.","Ada peralihan ke teknologi modern, sehingga disebut modernisasi."]]],
+q:[
+["Proses makin terhubungnya masyarakat antarnegara disebut…","Globalisasi","Urbanisasi","Akulturasi","Stratifikasi","Kata kuncinya adalah antarnegara dan saling terhubung."],
+["Faktor internal pendorong perubahan sosial adalah…","Penemuan baru dalam masyarakat","Pengaruh budaya asing","Penjajahan negara lain","Bencana dari luar wilayah","Internal berasal dari dalam masyarakat itu sendiri."],
+["Uang dipakai untuk menyatakan harga sebuah tas. Fungsi uang di sini…","Satuan hitung","Penimbun kekayaan","Pemindah kekayaan","Alat pembayar utang","Harga menunjukkan ukuran nilai, yaitu satuan hitung."],
+["Bank sentral Indonesia adalah…","Bank Indonesia","OJK","Bank Mandiri","Lembaga Penjamin Simpanan","Bank Indonesia bertugas menjaga stabilitas rupiah."],
+["Tindakan aman saat bertransaksi digital adalah…","Merahasiakan PIN dan OTP","Membagikan OTP ke penjual","Memakai sandi 123456","Membuka semua tautan hadiah","PIN dan OTP memberi akses ke akun, jadi harus rahasia."],
+["Program pembangunan lima tahunan masa Orde Baru disebut…","Repelita","Ekonomi Terpimpin","Gerakan Benteng","Deklarasi Ekonomi","Repelita adalah Rencana Pembangunan Lima Tahun."],
+["Jumlah tujuan dalam SDGs adalah…","17","8","10","25","SDGs memiliki 17 tujuan dengan target tahun 2030."],
+["Pembangunan berkelanjutan berarti…","Memenuhi kebutuhan kini tanpa merugikan generasi depan","Menghabiskan SDA secepatnya","Hanya mengejar keuntungan","Menghentikan semua industri","Ada keseimbangan ekonomi, sosial, dan lingkungan."],
+["ASEAN didirikan di kota…","Bangkok","Jakarta","Manila","Singapura","Deklarasi Bangkok ditandatangani 8 Agustus 1967."],
+["Kerja sama antara dua negara disebut…","Bilateral","Regional","Multilateral","Unilateral","Bi berarti dua."]]}};
+
+// ===== APLIKASI =====
+const KEY='socialStation',KOSONG={read:{},hist:[],wrong:{},sesi:null},WARNA={7:'#0b7a53',8:'#d9480f',9:'#5f3dc4'};
+let S=structuredClone(KOSONG),view='Materi',kelas=7,pool='all',jml=10,yakin='',bisaSimpan=true;
+try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){bisaSimpan=false}};
+const soal=id=>{const[k,i]=id.split('-');return D[k].q[i]};
+const semua=k=>(k==='all'?[7,8,9]:[k]).flatMap(g=>D[g].q.map((_,i)=>g+'-'+i));
+const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const btn=(label,aksi,aktif,cls='p',mati)=>`<button class="${cls}" aria-pressed="${!!aktif}" onclick="${aksi}" ${mati?'disabled':''}>${label}</button>`;
+const pilihKelas=()=>`<div class="row">${[7,8,9].map(k=>btn('Kelas '+k,`kelas=${k};draw()`,kelas===k)).join('')}</div>`;
+
+function mulai(ids,n){
+  S.sesi={items:acak(ids).slice(0,n).map(id=>({id,opts:acak(soal(id).slice(1,5)),ans:null})),i:0,done:false};
+  view='Latihan';yakin='';save();draw();scrollTo(0,0);
+}
+const ulang=()=>mulai(Object.keys(S.wrong),30);
+function jawab(n){const q=S.sesi.items[S.sesi.i];q.ans=q.opts[n];yakin='';save();draw()}
+function pindah(i){S.sesi.i=i;yakin='';save();draw()}
+const nilai=()=>{const it=S.sesi.items,b=it.filter(x=>x.ans===soal(x.id)[1]).length;return{b,n:it.length,s:Math.round(b/it.length*100)}};
+function selesai(){
+  if(S.sesi.items.some(x=>x.ans===null)&&yakin!=='kirim'){yakin='kirim';return draw()}
+  S.sesi.items.forEach(x=>{if(x.ans===soal(x.id)[1])delete S.wrong[x.id];else S.wrong[x.id]=1});
+  const r=nilai();S.sesi.done=true;S.hist.unshift({d:new Date().toLocaleDateString('id-ID'),...r});S.hist=S.hist.slice(0,10);
+  save();draw();scrollTo(0,0);
+}
+function hapus(){if(yakin!=='hapus'){yakin='hapus';return draw()}S=structuredClone(KOSONG);yakin='';save();draw()}
+function tandai(k){S.read[k]=S.read[k]?0:1;save();draw();document.getElementById(k).open=true}
+
+const V={
+Materi:()=>pilihKelas()+`<div class="route" style="--c:${WARNA[kelas]}">`+D[kelas].t.map(([j,p],i)=>{const k=kelas+'t'+i;return`<div class="stop"><details id="${k}"><summary>Tema ${i+1}: ${j} ${S.read[k]?'✅':''}</summary><ul>${p.map(x=>`<li>${x}</li>`).join('')}</ul>${btn(S.read[k]?'Batalkan tanda selesai':'Tandai selesai dipelajari',`tandai('${k}')`)}</details></div>`}).join('')+'</div>',
+
+Contoh:()=>pilihKelas()+D[kelas].c.map(([s,l])=>`<div class="box"><b>${s}</b>${l.map((x,i)=>`<details><summary>Langkah ${i+1}</summary>${x}</details>`).join('')}</div>`).join(''),
+
+Latihan:()=>{
+  const x=S.sesi;
+  if(!x){const n=semua(pool).length,salah=Object.keys(S.wrong).length;if(jml>n)jml=10;
+    return`<h2>Atur latihan</h2><div class="row">${[['all','Campuran'],[7,'Kelas 7'],[8,'Kelas 8'],[9,'Kelas 9']].map(([v,l])=>btn(l,`pool=${v==='all'?"'all'":v};draw()`,pool===v)).join('')}</div><div class="row">${[10,20,30].map(v=>btn(v+' soal',`jml=${v};draw()`,jml===v,'p',v>n)).join('')}</div><p>Tersedia ${n} soal. Pilih Campuran untuk 20 atau 30 soal.</p><div class="row">${btn('Mulai latihan','mulai(semua(pool),jml)',0,'go')}${btn(`Ulang soal yang salah (${salah})`,'ulang()',0,'p',!salah)}</div>`}
+  if(x.done){const r=nilai();
+    return`<p class="big">${r.s}</p><p>${r.b} benar dari ${r.n} soal. ${r.s>=75?'Hebat, pertahankan!':'Baca pembahasan, lalu ulangi soal yang salah.'}</p><div class="row">${btn('Latihan baru','S.sesi=null;save();draw()',0,'go')}${btn('Ulang soal yang salah','ulang()',0,'p',!Object.keys(S.wrong).length)}</div>`+x.items.map((q,i)=>{const s=soal(q.id),ok=q.ans===s[1];return`<div class="box ${ok?'ok':'no'}"><b>${i+1}. ${s[0]}</b><br>Jawabanmu: ${q.ans??'(kosong)'} ${ok?'✅':'❌'}<br>Kunci: <b>${s[1]}</b><br>Pembahasan: ${s[5]}</div>`}).join('')}
+  const q=x.items[x.i],n=x.items.length,isi=x.items.filter(a=>a.ans!==null).length;
+  return`<p>Soal ${x.i+1} dari ${n}, terjawab ${isi}</p><progress value="${isi}" max="${n}" style="width:100%"></progress><div class="box"><b>${soal(q.id)[0]}</b>${q.opts.map((o,i)=>btn('ABCD'[i]+'. '+o,`jawab(${i})`,q.ans===o,'opt')).join('')}</div><div class="row">${btn('Sebelumnya',`pindah(${x.i-1})`,0,'p',!x.i)}${btn('Berikutnya',`pindah(${x.i+1})`,0,'p',x.i===n-1)}${btn(yakin==='kirim'?`Masih ${n-isi} kosong. Tekan lagi untuk kirim`:'Selesai dan nilai','selesai()',0,'go')}${btn('Batalkan sesi','S.sesi=null;save();draw()')}</div>`},
+
+Progres:()=>{const h=S.hist,dibaca=Object.values(S.read).filter(Boolean).length;
+  return`<div class="box">Tema selesai dipelajari: <b>${dibaca} dari 12</b><br><progress value="${dibaca}" max="12" style="width:100%"></progress><br>Nilai terbaik: <b>${h.length?Math.max(...h.map(a=>a.s)):'-'}</b><br>Soal yang perlu diulang: <b>${Object.keys(S.wrong).length}</b></div><div class="box"><b>10 latihan terakhir</b>${h.length?h.map(a=>`<div>${a.d}: nilai ${a.s} (${a.b}/${a.n})</div>`).join(''):'<div>Belum ada. Mulai dari menu Latihan.</div>'}</div>${btn(yakin==='hapus'?'Tekan lagi untuk menghapus semua':'Hapus progres','hapus()')}`}
+};
+function draw(){
+  document.getElementById('nav').innerHTML=Object.keys(V).map(n=>btn(n,`view='${n}';yakin='';draw()`,view===n,'')).join('');
+  document.getElementById('app').innerHTML=(bisaSimpan?'':'<p>Progres tidak bisa disimpan di browser ini.</p>')+V[view]();
+}
+draw();
+</script>
+</body>
+</html>
